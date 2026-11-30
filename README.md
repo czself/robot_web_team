@@ -7,13 +7,13 @@
 
 ## 技术栈
 
-- Next.js 16 App Router
-- React 19
-- Tailwind CSS 4
-- Vercel KV
-- Nodemailer
-- Framer Motion
-- Vitest
+| 层级 | 技术 | 源码与用途 |
+| --- | --- | --- |
+| 页面与接口 | Next.js 16 App Router、React 19、TypeScript | [app/](app/)组织公开页和队员门户，[Route Handlers](app/api/)处理报名、留言及队内操作 |
+| 界面 | Tailwind CSS 4、Framer Motion | [components/](components/)提供复用组件和交互动效 |
+| 账号与会话 | TypeScript、Vercel KV | [auth.ts](lib/auth.ts)处理认证规则，[session-store.ts](lib/session-store.ts)管理会话，[kv.ts](lib/kv.ts)封装存储 |
+| 报名通知 | Nodemailer、SMTP | [报名接口](app/api/recruit/route.ts)接入报名处理与邮件通知 |
+| 验证 | Vitest、ESLint、TypeScript | [测试目录](__tests__/)覆盖账号认证、会话、CSRF 检查与 KV 行为 |
 
 ## 本地开发
 
@@ -50,7 +50,7 @@ SMTP_PASS=
 SMTP_TO=
 ```
 
-完整模板见 [`.env.example`](./.env.example)。部署后可通过 `/api/health` 检查 KV 与邮件通知配置状态；生产环境缺少 KV 时，依赖数据的接口会明确返回 `503`，不会悄悄写入易失内存。
+本地可将所需变量填入 `.env.local`。部署后可通过 [`/api/health`](app/api/health/route.ts) 检查 KV 与邮件通知配置状态。生产环境缺少 KV 时，依赖数据的接口会返回 `503`。
 
 ## 重要约束
 
