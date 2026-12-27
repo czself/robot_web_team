@@ -53,7 +53,7 @@ export default async function PortalDocsPage({
     <div>
       <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="mb-3 text-xs uppercase tracking-[0.28em] text-rm-blue">
+          <p className="mb-3 text-xs uppercase tracking-[0.28em] text-rm-brand">
             Knowledge Base
           </p>
           <h2 className="text-3xl font-black text-white md:text-5xl">队内资料库</h2>
@@ -73,7 +73,7 @@ export default async function PortalDocsPage({
               }`}
               className={`rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${
                 level === item
-                  ? "border-rm-red/50 bg-rm-red/15 text-rm-red"
+                  ? "border-rm-highlight/50 bg-rm-highlight/15 text-rm-highlight"
                   : "border-white/10 bg-white/[0.03] text-rm-gray hover:text-white"
               }`}
             >
@@ -90,7 +90,7 @@ export default async function PortalDocsPage({
               }`}
               className={`rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${
                 category === item
-                  ? "border-rm-blue/50 bg-rm-blue/15 text-rm-blue"
+                  ? "border-rm-brand/50 bg-rm-brand/15 text-rm-brand"
                   : "border-white/10 bg-white/[0.03] text-rm-gray hover:text-white"
               }`}
             >
@@ -107,10 +107,10 @@ export default async function PortalDocsPage({
             className="rounded-lg border border-white/10 bg-white/[0.03] p-5"
           >
             <div className="mb-4 flex items-center justify-between gap-3">
-              <span className="rounded-full border border-rm-blue/30 bg-rm-blue/10 px-2.5 py-1 text-xs font-bold text-rm-blue">
+              <span className="rounded-full border border-rm-brand/30 bg-rm-brand/10 px-2.5 py-1 text-xs font-bold text-rm-brand">
                 {item.category}
               </span>
-              <span className="rounded-full border border-rm-red/30 bg-rm-red/10 px-2.5 py-1 text-xs font-bold text-rm-red">
+              <span className="rounded-full border border-rm-highlight/30 bg-rm-highlight/10 px-2.5 py-1 text-xs font-bold text-rm-highlight">
                 {item.level}
               </span>
             </div>
@@ -125,7 +125,7 @@ export default async function PortalDocsPage({
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-rm-blue hover:text-white"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-rm-brand hover:text-white"
                 >
                   打开
                   <ExternalLink className="h-4 w-4" />
@@ -133,7 +133,7 @@ export default async function PortalDocsPage({
               ) : (
                 <Link
                   href={item.href}
-                  className="inline-flex items-center gap-2 text-sm font-bold text-rm-blue hover:text-white"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-rm-brand hover:text-white"
                 >
                   打开
                   <ExternalLink className="h-4 w-4" />

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0A0A0A",
+  themeColor: "#100c1d",
 };
 import localFont from "next/font/local";
 import Navbar from "@/components/Navbar";
@@ -69,7 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0A0A0A] text-white">
+      <body className="min-h-full flex flex-col bg-background text-foreground">
         <SiteChrome><Navbar /></SiteChrome>
         <div className="flex-1">{children}</div>
         <SiteChrome><Footer /></SiteChrome>

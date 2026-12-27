@@ -77,7 +77,7 @@ export default function AdminResourceManager({
       </div>
 
       {error && (
-        <div className="mx-5 mt-4 rounded-lg border border-rm-red/30 bg-rm-red/10 px-3 py-2 text-sm text-rm-red">
+        <div className="mx-5 mt-4 rounded-lg border border-rm-error/30 bg-rm-error/10 px-3 py-2 text-sm text-rm-error">
           {error}
         </div>
       )}
@@ -93,12 +93,12 @@ export default function AdminResourceManager({
                 <input
                   value={resource.title}
                   onChange={(e) => setResource(resource.id, { title: e.target.value })}
-                  className="h-9 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm font-bold text-white outline-none focus:border-rm-blue/50"
+                  className="h-9 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm font-bold text-white outline-none focus:border-rm-brand/50"
                 />
                 <input
                   value={resource.href}
                   onChange={(e) => setResource(resource.id, { href: e.target.value })}
-                  className="h-9 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 font-mono text-xs text-rm-gray outline-none focus:border-rm-red/50"
+                  className="h-9 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 font-mono text-xs text-rm-gray outline-none focus:border-rm-brand/50"
                 />
               </div>
 
@@ -109,7 +109,7 @@ export default function AdminResourceManager({
                     category: e.target.value as TeamResource["category"],
                   })
                 }
-                className="h-9 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none focus:border-rm-blue/50"
+                className="h-9 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none focus:border-rm-brand/50"
               >
                 {categories.map((category) => (
                   <option key={category}>{category}</option>
@@ -123,7 +123,7 @@ export default function AdminResourceManager({
                     level: e.target.value as TeamResource["level"],
                   })
                 }
-                className="h-9 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none focus:border-rm-red/50"
+                className="h-9 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none focus:border-rm-brand/50"
               >
                 {levels.map((level) => (
                   <option key={level}>{level}</option>
@@ -134,7 +134,7 @@ export default function AdminResourceManager({
                 value={resource.summary}
                 onChange={(e) => setResource(resource.id, { summary: e.target.value })}
                 rows={3}
-                className="rounded-lg border border-white/10 bg-rm-dark/70 px-3 py-2 text-sm text-rm-gray outline-none focus:border-rm-blue/50"
+                className="rounded-lg border border-white/10 bg-rm-dark/70 px-3 py-2 text-sm text-rm-gray outline-none focus:border-rm-brand/50"
               />
 
               <div className="flex items-start gap-2">
@@ -142,7 +142,7 @@ export default function AdminResourceManager({
                   type="button"
                   onClick={() => void saveResource(resource)}
                   disabled={busyId === resource.id}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-rm-blue/30 bg-rm-blue/10 text-rm-blue transition-colors hover:bg-rm-blue/15 disabled:opacity-40"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-rm-brand/30 bg-rm-brand/10 text-rm-brand transition-colors hover:bg-rm-brand/15 disabled:opacity-40"
                   aria-label="保存资料"
                   title="保存资料"
                 >
@@ -156,7 +156,7 @@ export default function AdminResourceManager({
                   type="button"
                   onClick={() => void removeResource(resource)}
                   disabled={busyId === resource.id}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-rm-red/30 bg-rm-red/10 text-rm-red transition-colors hover:bg-rm-red/15 disabled:opacity-40"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-rm-error/30 bg-rm-error/10 text-rm-error transition-colors hover:bg-rm-error/15 disabled:opacity-40"
                   aria-label="删除资料"
                   title="删除资料"
                 >

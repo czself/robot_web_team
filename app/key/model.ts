@@ -45,10 +45,13 @@ function finish(color: number[], gloss: number, grain = 0) {
         float panel = .45*band(s+.6,.27) + .56*band(t-.72,.13)
                     + 1.2*band(s+.86,.042) + .9*band(s-.72,.07)
                     + .64*band(t+.16,.026) + .25*band(R.z+.2,.45);
-        vec3 glow = vec3(1.,.38,.09) * (band(t+.73,.18) + .45*band(s-1.,.14));
+        vec3 glow = vec3(.62,.35,1.) * (band(t+.73,.18) + .48*band(s-1.,.14));
         vec3 tint = base * (.55 + .65*key + .25*R.y);
         vec3 light = vec3(.88,.93,1.) * panel + glow;
         vec3 col = tint + (gloss + .47*edge)*light*(base*.55+.45);
+        // A lavender rim outlines the dark PCB while the exposed copper stays warm.
+        col += vec3(.59,.75,1.) * (gloss*.45+.08) * band(s+.64,.085);
+        col += vec3(.63,.48,1.)*edge*max(N.x,0.);
         col += grain*fleck + edge*vec3(.14,.13,.11);
         gl_FragColor = vec4(col,1.);
       }`,
@@ -96,8 +99,8 @@ function antenna() {
         float delta = sweep - trace.x/distance;
         float bloom = exp(-delta*delta*54.);
         float core = 1.-smoothstep(.11,.36,abs(trace.y));
-        float power = .34 + .54*smoothstep(-.06,.01,delta) + .73*bloom;
-        vec3 energy = vec3(1.,.34,.055) + bloom*vec3(.08,.4,.19);
+        float power = .32 + .62*smoothstep(-.06,.01,delta) + .73*bloom;
+        vec3 energy = vec3(.60,.40,1.) + bloom*vec3(.25,.34,.07);
         gl_FragColor = vec4(energy*power, .7*core + .3*(1.-abs(trace.y)));
       }`,
   });
@@ -109,12 +112,12 @@ export function makeKeychain() {
   const pcb = new THREE.Group();
   pcb.position.set(-21.6, 17.6, 0);
   model.add(pcb);
-  const resin = finish([.064,.068,.078], .074, .037);
+  const resin = finish([.066,.060,.105], .109, .03);
   const edge = finish([.39,.205,.099], .51, .036);
-  const copper = finish([.86,.36,.14], .62, .04);
+  const copper = finish([.88,.45,.25], .51, .033);
   const ink = finish([.89,.89,.86], .17);
   const track = finish([.17,.165,.16], .22);
-  const chrome = finish([.19,.19,.2], .96, .016);
+  const chrome = finish([.20,.19,.23], .98, .016);
   const chip = finish([.021,.022,.027], .09);
 
   const blank = new THREE.ExtrudeGeometry(outline([art.edge, art.cut, ...art.slots]), {

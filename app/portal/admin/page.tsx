@@ -22,7 +22,7 @@ export default async function PortalAdminPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="mb-3 text-xs uppercase tracking-[0.28em] text-rm-red">
+          <p className="mb-3 text-xs uppercase tracking-[0.28em] text-rm-brand">
             Admin Console
           </p>
           <h2 className="text-3xl font-black text-white md:text-5xl">队内后台</h2>
@@ -36,15 +36,15 @@ export default async function PortalAdminPage() {
         <Link
           href="/portal/admin/attendance"
           prefetch={false}
-          className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-4 text-emerald-400 transition-colors hover:bg-emerald-400/15"
+          className="rounded-lg border border-rm-highlight/30 bg-rm-highlight/10 p-4 text-rm-highlight transition-colors hover:bg-rm-highlight/15"
         >
           <CalendarCheck className="mb-3 h-5 w-5" />
           <div className="font-black">打卡记录</div>
-          <div className="mt-1 text-xs text-emerald-300">按日期查全队首次打卡时间</div>
+          <div className="mt-1 text-xs text-rm-highlight">按日期查全队首次打卡时间</div>
         </Link>
         <a
           href="#accounts"
-          className="rounded-lg border border-rm-blue/30 bg-rm-blue/10 p-4 text-rm-blue transition-colors hover:bg-rm-blue/15"
+          className="rounded-lg border border-rm-brand/30 bg-rm-brand/10 p-4 text-rm-brand transition-colors hover:bg-rm-brand/15"
         >
           <Users className="mb-3 h-5 w-5" />
           <div className="font-black">账号管理</div>
@@ -52,7 +52,7 @@ export default async function PortalAdminPage() {
         </a>
         <a
           href="#resources"
-          className="rounded-lg border border-white/10 bg-white/[0.03] p-4 text-white transition-colors hover:border-rm-blue/30 hover:bg-rm-blue/10 hover:text-rm-blue"
+          className="rounded-lg border border-white/10 bg-white/[0.03] p-4 text-white transition-colors hover:border-rm-brand/30 hover:bg-rm-brand/10 hover:text-rm-brand"
         >
           <BookOpen className="mb-3 h-5 w-5" />
           <div className="font-black">资料维护</div>
@@ -60,7 +60,7 @@ export default async function PortalAdminPage() {
         </a>
         <Link
           href="/portal/admin/recruit"
-          className="rounded-lg border border-rm-red/30 bg-rm-red/10 p-4 text-rm-red transition-colors hover:bg-rm-red/15"
+          className="rounded-lg border border-rm-brand/30 bg-rm-brand/10 p-4 text-rm-brand transition-colors hover:bg-rm-brand/15"
         >
           <ClipboardList className="mb-3 h-5 w-5" />
           <div className="font-black">报名记录</div>
@@ -68,7 +68,7 @@ export default async function PortalAdminPage() {
         </Link>
         <Link
           href="/portal/admin/wall"
-          className="rounded-lg border border-rm-blue/30 bg-rm-blue/10 p-4 text-rm-blue transition-colors hover:bg-rm-blue/15"
+          className="rounded-lg border border-rm-brand/30 bg-rm-brand/10 p-4 text-rm-brand transition-colors hover:bg-rm-brand/15"
         >
           <MessageSquare className="mb-3 h-5 w-5" />
           <div className="font-black">留言管理</div>
@@ -79,7 +79,7 @@ export default async function PortalAdminPage() {
       <AdminUserCreator initialUsers={users} currentUserId={currentUser.id} />
       <section id="resources" className="space-y-5">
         <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] p-5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-rm-red/30 bg-rm-red/10 text-rm-red">
+          <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-rm-brand/30 bg-rm-brand/10 text-rm-brand">
             <BookOpen className="h-5 w-5" />
           </div>
           <div>

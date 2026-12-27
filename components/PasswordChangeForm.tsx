@@ -62,7 +62,7 @@ export default function PasswordChangeForm({ onPasswordChanged }: {
   return (
     <section className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
       <div className="mb-5 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-rm-blue/30 bg-rm-blue/10 text-rm-blue">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-rm-brand/30 bg-rm-brand/10 text-rm-brand">
           <KeyRound className="h-5 w-5" />
         </div>
         <div>
@@ -89,7 +89,7 @@ export default function PasswordChangeForm({ onPasswordChanged }: {
           placeholder="当前密码"
           aria-label="当前密码"
           autoComplete="current-password"
-          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-blue/50"
+          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-brand/50"
         />
         <input
           value={nextPassword}
@@ -98,7 +98,7 @@ export default function PasswordChangeForm({ onPasswordChanged }: {
           placeholder={`新密码，至少 ${MIN_PASSWORD_LENGTH} 位且含字母和数字`}
           aria-label="新密码"
           autoComplete="new-password"
-          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-red/50"
+          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-brand/50"
         />
         <input
           value={confirmPassword}
@@ -107,7 +107,7 @@ export default function PasswordChangeForm({ onPasswordChanged }: {
           placeholder="确认新密码"
           aria-label="确认新密码"
           autoComplete="new-password"
-          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-red/50"
+          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-brand/50"
         />
         <button
           type="submit"
@@ -117,7 +117,7 @@ export default function PasswordChangeForm({ onPasswordChanged }: {
             Boolean(validatePassword(nextPassword)) ||
             !confirmPassword
           }
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-rm-blue px-4 text-sm font-bold text-white transition-colors hover:bg-cyan-600 disabled:opacity-40"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-rm-highlight px-4 text-sm font-bold text-rm-dark transition-colors hover:bg-yellow-200 disabled:opacity-40"
         >
           {loading && <RefreshCw className="h-4 w-4 animate-spin" />}
           保存
@@ -125,12 +125,12 @@ export default function PasswordChangeForm({ onPasswordChanged }: {
       </form>
 
       {message && (
-        <div aria-live="polite" className="mt-3 rounded-lg border border-rm-blue/30 bg-rm-blue/10 px-3 py-2 text-sm text-rm-blue">
+        <div aria-live="polite" className="mt-3 rounded-lg border border-rm-brand/30 bg-rm-brand/10 px-3 py-2 text-sm text-rm-brand">
           {message}
         </div>
       )}
       {error && (
-        <div role="alert" className="mt-3 rounded-lg border border-rm-red/30 bg-rm-red/10 px-3 py-2 text-sm text-rm-red">
+        <div role="alert" className="mt-3 rounded-lg border border-rm-error/30 bg-rm-error/10 px-3 py-2 text-sm text-rm-error">
           {error}
         </div>
       )}

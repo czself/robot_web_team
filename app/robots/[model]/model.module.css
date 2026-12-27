@@ -2,12 +2,12 @@
 .page nav { display: flex; justify-content: space-between; }
 .machine, .systems { display: grid; align-items: center; grid-template-columns: 42% 54%; gap: 4%; padding-block: 40px; }
 .machine figure {
-  background: radial-gradient(ellipse at center, #f6752528, transparent 74%),
+  background: radial-gradient(ellipse at center, #9153ed4a, transparent 74%),
     radial-gradient(#ffffff21 1px,transparent 1px) 0 0/18px 18px;
   padding: 18px 8px;
 }
 .machine img { margin: auto; }
-.machine figcaption { text-align: center; color: #c7c7c9; font-size: 14px; }
+.machine figcaption { text-align: center; color: var(--muted-ink); font-size: 14px; }
 .systems { grid-template-columns: repeat(3,1fr); align-items: start; padding-bottom: 26px; }
 .systems article { border-top: 1px solid var(--divider); padding-top: 22px; }
 .systems h2 { font-size: 22px; font-weight: bold; }

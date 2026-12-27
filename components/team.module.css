@@ -6,10 +6,10 @@
 .groups span { font: 12px var(--mono); text-transform: uppercase; color: var(--muted-ink); letter-spacing: .08em; }
 .groups a { margin-top: auto; }
 .groups article > p { margin-bottom: 14px; }
-.groups details { color: #ccc; margin: 16px 0; font-size: 14px; }
+.groups details { color: var(--muted-ink); margin: 16px 0; font-size: 14px; }
 .groups details p { margin-top: 10px; line-height: 1.8; }
 .apply { justify-content: space-between; border-top: 1px solid var(--divider); padding-top: 30px; }
-.apply p { line-height: 1.9; font-size: 15px; color: #ddd; }
+.apply p { line-height: 1.9; font-size: 15px; color: #d7ceea; }
 @media(max-width:760px) {
   .groups { grid-template-columns: 1fr; gap: 0; }
   .groups article { padding: 22px 0 12px; }

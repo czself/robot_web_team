@@ -13,10 +13,10 @@
 .byline time, .byline span, .tools span { font: 13px var(--mono); color: var(--muted-ink); white-space: nowrap; }
 .wall > .tools { margin: 24px 0 14px; flex-wrap: wrap; }
 .tools span { margin-left: auto; }
-.tools button { color: #c0c0bf; min-height: 38px; padding-inline: 8px; font-size: 14px; }
+.tools button { color: var(--muted-ink); min-height: 38px; padding-inline: 8px; font-size: 14px; }
 .tools button:is(:hover,[aria-pressed=true],[aria-current]), .reply, .wall [role=status] { color: var(--brand); }
 .wall > article { margin-bottom: 12px; padding-bottom: 12px; }
-.wall p { margin-block: 12px; line-height: 1.7; white-space: pre-wrap; color: #dbdcde; overflow-wrap: anywhere; }
+.wall p { margin-block: 12px; line-height: 1.7; white-space: pre-wrap; color: #e0daed; overflow-wrap: anywhere; }
 .wall article article { border-left: 2px solid var(--divider); padding-left: 15px; margin-top: 14px; }
-.wall [role=alert] { color: #ff9879; }
+.wall [role=alert] { color: var(--danger); }
 @media(max-width:800px) { .layout { grid-template-columns: minmax(0,1fr); gap: 24px; } }

@@ -13,6 +13,7 @@ export function mount(canvas: HTMLCanvasElement, back: boolean) {
   let angle = goal + (reduced.matches ? 0 : -.46);
   let started = performance.now(), previous = started, frame = 0;
   let origin: number | null = null;
+  let tilt = 0, targetTilt = 0;
 
   function draw(now: number) {
     const dt = Math.max(0, Math.min(60, now - previous));
@@ -22,13 +23,14 @@ export function mount(canvas: HTMLCanvasElement, back: boolean) {
     const delta = goal - angle;
     angle += delta * (still ? 1 : 1 - Math.exp(-dt / (origin === null ? 90 : 38)));
     const swing = still ? 0 : Math.sin(10 * elapsed) * Math.exp(-3 * elapsed);
-    model.rotation.set(-.19, angle - .3, .13, "ZXY");
+    tilt += (targetTilt - tilt) * (1 - Math.exp(-dt / 95));
+    model.rotation.set(-.19, angle - .3 + tilt, .13, "ZXY");
     model.position.y = -1.9 * Math.sin(angle - .3);
     ring.rotation.x = .82 + .15 * swing;
     coil.material.uniforms.sweep.value = still ? 1.35 : Math.min(1.35, elapsed * .79);
     renderer.render(scene, camera);
     // Stop drawing when the flip, ring and trace have all settled.
-    frame = !still && (Math.abs(delta) > .0005 || elapsed < 2.25)
+    frame = !still && (Math.abs(delta) > .0005 || Math.abs(tilt - targetTilt) > .0005 || elapsed < 2.25)
       ? requestAnimationFrame(draw) : 0;
   }
   function redraw() {
@@ -43,7 +45,13 @@ export function mount(canvas: HTMLCanvasElement, back: boolean) {
   observer.observe(canvas);
   resize();
   return {
+    hover(x: number) {
+      if (reduced.matches) return;
+      targetTilt = x * .24;
+      redraw();
+    },
     drag(dx: number) {
+      targetTilt = 0;
       origin ??= goal;
       goal = origin + dx * Math.PI * 1.48 / canvas.clientWidth;
       redraw();

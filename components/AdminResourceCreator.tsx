@@ -60,7 +60,7 @@ export default function AdminResourceCreator() {
   return (
     <section className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
       <div className="mb-5 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-rm-blue/30 bg-rm-blue/10 text-rm-blue">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-rm-brand/30 bg-rm-brand/10 text-rm-brand">
           <FilePlus className="h-5 w-5" />
         </div>
         <div>
@@ -74,18 +74,18 @@ export default function AdminResourceCreator() {
           value={form.title}
           onChange={(e) => update("title", e.target.value)}
           placeholder="资料标题"
-          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-blue/50"
+          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-brand/50"
         />
         <input
           value={form.href}
           onChange={(e) => update("href", e.target.value)}
           placeholder="资料链接，例如 /portal/docs 或网盘链接"
-          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-red/50"
+          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-brand/50"
         />
         <select
           value={form.category}
           onChange={(e) => update("category", e.target.value)}
-          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none focus:border-rm-blue/50"
+          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none focus:border-rm-brand/50"
         >
           {categories.map((item) => (
             <option key={item}>{item}</option>
@@ -94,7 +94,7 @@ export default function AdminResourceCreator() {
         <select
           value={form.level}
           onChange={(e) => update("level", e.target.value)}
-          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none focus:border-rm-red/50"
+          className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none focus:border-rm-brand/50"
         >
           {levels.map((item) => (
             <option key={item}>{item}</option>
@@ -106,16 +106,16 @@ export default function AdminResourceCreator() {
         onChange={(e) => update("summary", e.target.value)}
         placeholder="资料简介"
         rows={3}
-        className="mt-3 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 py-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-blue/50"
+        className="mt-3 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 py-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-brand/50"
       />
 
       {message && (
-        <div className="mt-3 rounded-lg border border-rm-blue/30 bg-rm-blue/10 px-3 py-2 text-sm text-rm-blue">
+        <div className="mt-3 rounded-lg border border-rm-brand/30 bg-rm-brand/10 px-3 py-2 text-sm text-rm-brand">
           {message}
         </div>
       )}
       {error && (
-        <div className="mt-3 rounded-lg border border-rm-red/30 bg-rm-red/10 px-3 py-2 text-sm text-rm-red">
+        <div className="mt-3 rounded-lg border border-rm-error/30 bg-rm-error/10 px-3 py-2 text-sm text-rm-error">
           {error}
         </div>
       )}
@@ -124,7 +124,7 @@ export default function AdminResourceCreator() {
         type="button"
         onClick={submit}
         disabled={loading}
-        className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-rm-blue/40 bg-rm-blue/10 px-4 text-sm font-bold text-rm-blue transition-colors hover:bg-rm-blue/15 disabled:opacity-40"
+        className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-rm-brand/40 bg-rm-brand/10 px-4 text-sm font-bold text-rm-brand transition-colors hover:bg-rm-brand/15 disabled:opacity-40"
       >
         {loading ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
         添加资料

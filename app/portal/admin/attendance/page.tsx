@@ -20,7 +20,7 @@ export default async function AttendancePage({ searchParams }: {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="flex items-center gap-3 text-3xl font-black">
-            <CalendarCheck className="text-rm-blue" />打卡记录
+            <CalendarCheck className="text-rm-brand" />打卡记录
           </h2>
           <p className="mt-3 text-sm text-white/70">
             {day} · 共 <strong className="text-emerald-400">{records.length}</strong> 人 · 仅记录每日首次打卡
@@ -32,8 +32,8 @@ export default async function AttendancePage({ searchParams }: {
             key={day} defaultValue={day} required
             className="h-11 rounded-lg border border-white/15 bg-white/5 px-3 text-sm [color-scheme:dark]"
           />
-          <button className="h-11 rounded-lg bg-rm-blue px-5 text-sm font-bold text-black">查询</button>
-          <a href="/portal/admin/attendance" className="p-2 text-sm text-rm-blue">今天</a>
+          <button className="h-11 rounded-lg bg-rm-brand px-5 text-sm font-bold text-black">查询</button>
+          <a href="/portal/admin/attendance" className="p-2 text-sm text-rm-brand">今天</a>
         </form>
       </div>
       <div className="overflow-x-auto rounded-lg border border-white/10">

@@ -50,11 +50,11 @@ export default function Hero() {
           <svg className={styles.streaks} viewBox="0 0 700 600" aria-hidden>
             <defs>
               <linearGradient id="stripe" x1="0" x2=".2" y1="0" y2=".96">
-                <stop stopColor="#ff9857" /><stop offset=".45" stopColor="#ff5e10" />
-                <stop offset="1" stopColor="#ed4500" stopOpacity="0" />
+                <stop stopColor="#d4b7ff" /><stop offset=".45" stopColor="#9054f1" />
+                <stop offset="1" stopColor="#622ab9" stopOpacity="0" />
               </linearGradient>
               <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
-                <rect width="1.2" height="5" fill="#ff732e" />
+                <rect width="1.2" height="5" fill="#c4a6ff" />
               </pattern>
             </defs>
             <path fill="url(#hatch)" d="M348 48h34L17 550h-34zM634 48h20L289 550h-20z" />

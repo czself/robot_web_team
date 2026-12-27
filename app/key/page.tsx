@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUp, ArrowUpRight, Nfc } from "lucide-react";
 import Keychain from "./Keychain";
 import ShareLink from "@/components/ShareLink";
+import SignalArt from "@/components/SignalArt";
 import NewSeason from "@/components/NewSeason";
 import Robots from "@/components/Robots";
 import letters from "./letters.json";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: "/key", images: ["/key/front.webp"], locale: "zh_CN" },
   twitter: { card: "summary", title, description, images: ["/key/front.webp"] },
 };
-export const viewport: Viewport = { themeColor: "#0a0b0d" };
+export const viewport: Viewport = { themeColor: "#100c1d" };
 
 function Signature() {
   return (
@@ -51,16 +52,17 @@ export default function KeyPage() {
           </header>
           <div className={styles.hero}>
             <div className={styles.stage}>
-              <div className={styles.dial} aria-hidden="true"><i /><i /><i /></div>
+              <div className={styles.dial} aria-hidden="true"><i /><i /></div>
+              <SignalArt variant="orbit" className={styles.orbit} />
               <Keychain />
             </div>
             <div className={styles.intro}>
-              <p className={styles.kicker}>ROBOMASTER TEAM</p>
+              <p className={styles.kicker}>RoboMaster Team</p>
               <Signature />
               <p className={styles.school}>豫章师范学院机甲大师战队</p>
               <div className={styles.buttons}>
                 <a href="#robots" className={styles.primary}>查看机器人 <ArrowDown size={18} /></a>
-                <Link href="/recruit" prefetch={false} className={styles.secondary}>加入我们 <ArrowUpRight size={18} /></Link>
+                <Link href="/recruit" prefetch={false} className={styles.secondary}>加入战队 <ArrowUpRight size={18} /></Link>
               </div>
             </div>
           </div>

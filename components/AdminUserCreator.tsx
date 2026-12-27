@@ -145,7 +145,7 @@ export default function AdminUserCreator({
     <section id="accounts" className="space-y-5">
       <div className="flex flex-col gap-4 rounded-lg border border-white/10 bg-white/[0.03] p-5 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-rm-blue/30 bg-rm-blue/10 text-rm-blue">
+          <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-rm-brand/30 bg-rm-brand/10 text-rm-brand">
             <Users className="h-5 w-5" />
           </div>
           <div>
@@ -161,12 +161,12 @@ export default function AdminUserCreator({
             <div className="font-mono text-xl font-black text-white">{users.length}</div>
             <div className="text-xs text-rm-gray">总账号</div>
           </div>
-          <div className="rounded-lg border border-rm-blue/20 bg-rm-blue/10 px-4 py-3">
-            <div className="font-mono text-xl font-black text-rm-blue">{activeCount}</div>
+          <div className="rounded-lg border border-rm-brand/20 bg-rm-brand/10 px-4 py-3">
+            <div className="font-mono text-xl font-black text-rm-brand">{activeCount}</div>
             <div className="text-xs text-rm-gray">启用</div>
           </div>
-          <div className="rounded-lg border border-rm-red/20 bg-rm-red/10 px-4 py-3">
-            <div className="font-mono text-xl font-black text-rm-red">{disabledCount}</div>
+          <div className="rounded-lg border border-rm-error/20 bg-rm-error/10 px-4 py-3">
+            <div className="font-mono text-xl font-black text-rm-error">{disabledCount}</div>
             <div className="text-xs text-rm-gray">停用</div>
           </div>
         </div>
@@ -175,7 +175,7 @@ export default function AdminUserCreator({
       <div className="grid gap-5 lg:grid-cols-[420px_1fr]">
       <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
         <div className="mb-5 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-rm-red/30 bg-rm-red/10 text-rm-red">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-rm-highlight/30 bg-rm-highlight/10 text-rm-highlight">
             <UserPlus className="h-5 w-5" />
           </div>
           <div>
@@ -191,28 +191,28 @@ export default function AdminUserCreator({
             value={form.name}
             onChange={(e) => update("name", e.target.value)}
             placeholder="姓名"
-            className="h-10 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-blue/50"
+            className="h-10 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-brand/50"
           />
           <input
             value={form.username}
             onChange={(e) => update("username", e.target.value)}
             inputMode="numeric"
             placeholder="学号 / 用户名（6-20 位数字）"
-            className="h-10 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-blue/50"
+            className="h-10 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-brand/50"
           />
           <input
             value={form.password}
             onChange={(e) => update("password", e.target.value)}
             type="password"
             placeholder={`初始密码，至少 ${MIN_PASSWORD_LENGTH} 位且含字母和数字`}
-            className="h-10 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-red/50"
+            className="h-10 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-brand/50"
           />
           <div>
             <select
               aria-label="新账号组别"
               value={form.group}
               onChange={(e) => update("group", e.target.value as (typeof groups)[number])}
-              className="h-10 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none focus:border-rm-blue/50"
+              className="h-10 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none focus:border-rm-brand/50"
             >
               {groups.map((group) => (
                 <option key={group}>{group}</option>
@@ -231,7 +231,7 @@ export default function AdminUserCreator({
         </div>
 
         {error && (
-          <div className="mt-3 rounded-lg border border-rm-red/30 bg-rm-red/10 px-3 py-2 text-sm text-rm-red">
+          <div className="mt-3 rounded-lg border border-rm-error/30 bg-rm-error/10 px-3 py-2 text-sm text-rm-error">
             {error}
           </div>
         )}
@@ -245,7 +245,7 @@ export default function AdminUserCreator({
             !form.name.trim() ||
             Boolean(validatePassword(form.password))
           }
-          className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-rm-red px-4 text-sm font-bold text-white transition-colors hover:bg-red-700 disabled:opacity-40"
+          className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-rm-highlight px-4 text-sm font-bold text-rm-dark transition-colors hover:bg-yellow-200 disabled:opacity-40"
         >
           {loading ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
           创建账号
@@ -270,13 +270,13 @@ export default function AdminUserCreator({
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="搜索学号、姓名、组别、权限"
-                  className="h-10 w-full rounded-lg border border-white/10 bg-rm-dark/70 pl-10 pr-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-blue/50"
+                  className="h-10 w-full rounded-lg border border-white/10 bg-rm-dark/70 pl-10 pr-3 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-brand/50"
                 />
               </label>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as "all" | UserStatus)}
-                className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none focus:border-rm-blue/50"
+                className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none focus:border-rm-brand/50"
               >
                 <option value="all">全部状态</option>
                 <option value="active">启用</option>
@@ -285,7 +285,7 @@ export default function AdminUserCreator({
               <select
                 value={groupFilter}
                 onChange={(e) => setGroupFilter(e.target.value)}
-                className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none focus:border-rm-blue/50"
+                className="h-10 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none focus:border-rm-brand/50"
               >
                 <option value="all">全部组别</option>
                 {groups.map((group) => (
@@ -320,13 +320,13 @@ export default function AdminUserCreator({
                       )
                     );
                   }}
-                  className="h-9 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm font-bold text-white outline-none focus:border-rm-blue/50"
+                  className="h-9 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm font-bold text-white outline-none focus:border-rm-brand/50"
                 />
                 <div className="font-mono text-xs">
                   {user.username}
                 </div>
                 {user.mustChangePassword && (
-                  <div className="mt-1 text-[11px] text-rm-red">等待修改初始密码</div>
+                  <div className="mt-1 text-[11px] text-rm-highlight">等待修改初始密码</div>
                 )}
               </div>
               <select
@@ -338,7 +338,7 @@ export default function AdminUserCreator({
                     )
                   )
                 }
-                className="h-9 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none focus:border-rm-blue/50"
+                className="h-9 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none focus:border-rm-brand/50"
               >
                 {groups.map((group) => (
                   <option key={group}>{group}</option>
@@ -350,7 +350,7 @@ export default function AdminUserCreator({
                   void patchUser(user.id, { role: e.target.value as UserRole })
                 }
                 disabled={updatingId === user.id || user.id === currentUserId}
-                className="h-9 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-xs text-white outline-none focus:border-rm-blue/50 disabled:opacity-50"
+                className="h-9 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-xs text-white outline-none focus:border-rm-brand/50 disabled:opacity-50"
                 aria-label={`${user.name}的账号权限`}
               >
                 <option value="member">队员</option>
@@ -362,7 +362,7 @@ export default function AdminUserCreator({
                   void patchUser(user.id, { status: e.target.value as UserStatus })
                 }
                 disabled={updatingId === user.id || user.id === currentUserId}
-                className="h-9 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none focus:border-rm-red/50 disabled:opacity-50"
+                className="h-9 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none focus:border-rm-brand/50 disabled:opacity-50"
               >
                 <option value="active">启用</option>
                 <option value="disabled">停用</option>
@@ -378,7 +378,7 @@ export default function AdminUserCreator({
                   }
                   type="password"
                   placeholder={`至少 ${MIN_PASSWORD_LENGTH} 位`}
-                  className="h-9 min-w-0 flex-1 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-blue/50"
+                  className="h-9 min-w-0 flex-1 rounded-lg border border-white/10 bg-rm-dark/70 px-2 text-sm text-white outline-none placeholder:text-rm-gray/50 focus:border-rm-brand/50"
                 />
                 <button
                   type="button"
@@ -391,7 +391,7 @@ export default function AdminUserCreator({
                     updatingId === user.id ||
                     Boolean(validatePassword(passwordDrafts[user.id] || ""))
                   }
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-rm-blue/30 bg-rm-blue/10 text-rm-blue transition-colors hover:bg-rm-blue/15 disabled:opacity-40"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-rm-brand/30 bg-rm-brand/10 text-rm-brand transition-colors hover:bg-rm-brand/15 disabled:opacity-40"
                   aria-label="重置密码"
                   title="重置密码"
                 >
@@ -408,7 +408,7 @@ export default function AdminUserCreator({
                     })
                   }
                   disabled={updatingId === user.id}
-                  className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-rm-blue/40 bg-rm-blue/10 px-3 text-sm font-bold text-rm-blue transition-colors hover:bg-rm-blue/15 disabled:opacity-40"
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-rm-brand/40 bg-rm-brand/10 px-3 text-sm font-bold text-rm-brand transition-colors hover:bg-rm-brand/15 disabled:opacity-40"
                 >
                   {updatingId === user.id ? (
                     <RefreshCw className="h-4 w-4 animate-spin" />
@@ -421,7 +421,7 @@ export default function AdminUserCreator({
                   type="button"
                   onClick={() => void removeUser(user)}
                   disabled={updatingId === user.id || user.id === currentUserId}
-                  className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-rm-red/40 bg-rm-red/10 px-3 text-sm font-bold text-rm-red transition-colors hover:bg-rm-red/15 disabled:opacity-40"
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-rm-error/40 bg-rm-error/10 px-3 text-sm font-bold text-rm-error transition-colors hover:bg-rm-error/15 disabled:opacity-40"
                 >
                   <Trash2 className="h-4 w-4" />
                   删除

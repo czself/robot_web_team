@@ -43,8 +43,8 @@ export default async function PortalPage() {
   if (user.mustChangePassword) {
     return (
       <div className="space-y-6">
-        <section className="rounded-lg border border-rm-red/30 bg-rm-red/10 p-5 md:p-7">
-          <p className="mb-3 text-xs uppercase tracking-[0.28em] text-rm-red">
+        <section className="rounded-lg border border-rm-brand/30 bg-rm-brand/10 p-5 md:p-7">
+          <p className="mb-3 text-xs uppercase tracking-[0.28em] text-rm-brand">
             Security Required
           </p>
           <h2 className="text-3xl font-black text-white md:text-5xl">
@@ -66,7 +66,7 @@ export default async function PortalPage() {
   return (
     <div className="space-y-8">
       <section className="rounded-lg border border-white/10 bg-white/[0.03] p-5 md:p-7">
-        <p className="mb-3 text-xs uppercase tracking-[0.28em] text-rm-blue">
+        <p className="mb-3 text-xs uppercase tracking-[0.28em] text-rm-brand">
           Team Workspace
         </p>
         <div className="grid gap-5 lg:grid-cols-[1fr_320px] lg:items-end">
@@ -75,7 +75,7 @@ export default async function PortalPage() {
               队员工作台
             </h2>
             <p className="mt-4 flex items-center gap-2 text-sm text-white/80">
-              <Clock3 className="size-4 shrink-0 text-rm-blue" />
+              <Clock3 className="size-4 shrink-0 text-rm-brand" />
               {attendance
                 ? `今日已打卡 · ${beijingTime(attendance.at)}（北京时间）`
                 : "今日还未打卡，手机靠近战队 NFC 打卡牌即可打卡。"}
@@ -84,7 +84,7 @@ export default async function PortalPage() {
           {user.role === "admin" && (
             <Link
               href="/portal/admin"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-rm-red/40 bg-rm-red/10 px-5 text-sm font-bold text-rm-red transition-colors hover:bg-rm-red/15"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-rm-brand/40 bg-rm-brand/10 px-5 text-sm font-bold text-rm-brand transition-colors hover:bg-rm-brand/15"
             >
               <ShieldCheck className="h-4 w-4" />
               进入后台管理
@@ -99,7 +99,7 @@ export default async function PortalPage() {
           <div className="mt-1 text-sm text-rm-gray">资料条目</div>
         </div>
         <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
-          <div className="font-mono text-3xl font-black text-rm-blue">{categoryCount}</div>
+          <div className="font-mono text-3xl font-black text-rm-brand">{categoryCount}</div>
           <div className="mt-1 text-sm text-rm-gray">资料分类</div>
         </div>
         <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
@@ -122,14 +122,14 @@ export default async function PortalPage() {
               <Link
                 key={item.title}
                 href={item.href}
-                className="group rounded-lg border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-rm-blue/40 hover:bg-rm-blue/[0.04]"
+                className="group rounded-lg border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-rm-brand/40 hover:bg-rm-brand/[0.04]"
               >
-                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg border border-rm-blue/30 bg-rm-blue/10 text-rm-blue">
+                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg border border-rm-brand/30 bg-rm-brand/10 text-rm-brand">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h3 className="text-lg font-black text-white">{item.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-rm-gray">{item.desc}</p>
-                <div className="mt-5 text-xs font-bold text-rm-blue transition-transform group-hover:translate-x-1">
+                <div className="mt-5 text-xs font-bold text-rm-brand transition-transform group-hover:translate-x-1">
                   打开 →
                 </div>
               </Link>
@@ -140,7 +140,7 @@ export default async function PortalPage() {
 
       <section>
         <div className="mb-4 flex items-center gap-2">
-          <KeyRound className="h-4 w-4 text-rm-blue" />
+          <KeyRound className="h-4 w-4 text-rm-brand" />
           <h3 className="text-lg font-black text-white">个人设置</h3>
         </div>
         <PasswordChangeForm />

@@ -71,7 +71,7 @@ export default function SimulatorPage() {
               ["R", "在己方补给区购买弹药"], ["哨兵", "由预设程序控制，支持自定义逻辑"],
             ].map(([key, value]) => (
               <div className="flex gap-5 border-t border-white/15 py-4" key={key}>
-                <dt className="w-22 shrink-0 font-mono text-orange-400">{key}</dt><dd>{value}</dd>
+                <dt className="w-22 shrink-0 font-mono text-rm-brand">{key}</dt><dd>{value}</dd>
               </div>
             ))}
           </dl>

@@ -1,7 +1,7 @@
 .hero {
   overflow: clip; isolation: isolate; position: relative;
-  background: radial-gradient(ellipse at 78% 41%, #30201a 0, #131416 38%, transparent 69%),
-    linear-gradient(143deg,#191a1c,#0b0c0e 42%);
+  background: radial-gradient(ellipse at 78% 41%, #38255f 0, #181129 38%, transparent 69%),
+    linear-gradient(143deg,#251b3d,var(--ink) 42%);
   border-bottom: 1px solid var(--divider);
 }
 .hero::before {
@@ -14,7 +14,7 @@
   display: grid; grid-template-columns: 45% 55%; grid-template-rows: 1fr auto 1fr;
 }
 .title { grid-column: 1; grid-row: 2; z-index: 1; }
-.title p:first-child span { color: #8c8b8b; }
+.title p:first-child span { color: #a496bc; }
 .title h1 { margin: 28px 0; }
 .title h1 svg:first-of-type { width: 41%; aspect-ratio: 2.36; }
 .title h1 svg:last-of-type { width: 100%; aspect-ratio: 6.6; margin-top: 10px; }
@@ -32,7 +32,7 @@
 .visual > *, .visual::after { pointer-events: none; }
 .light {
   position: absolute; inset: -10% -20%; z-index: -2;
-  background: radial-gradient(ellipse at 55% 48%, #ff7b36ab, #fb560739 28%, transparent 64%);
+  background: radial-gradient(ellipse at 55% 48%, #bf8effbd, #8842ed50 28%, transparent 64%);
 }
 .streaks { position: absolute; left: 2%; top: 2%; width: 100%; }
 .floor {
@@ -43,14 +43,14 @@
 .floor::before {
   content: ""; position: absolute; inset: -50%;
   background:
-    linear-gradient(#ffcb9925 1px, transparent 1px) center/48px 48px,
-    linear-gradient(90deg,#ffcb9925 1px,transparent 1px) center/48px 48px,
-    radial-gradient(ellipse, #ad5a35, #121317 50%);
+    linear-gradient(#d2bdff30 1px, transparent 1px) center/48px 48px,
+    linear-gradient(90deg,#d2bdff30 1px,transparent 1px) center/48px 48px,
+    radial-gradient(ellipse, #744bae, #160f26 50%);
   transform: rotateX(66deg) rotateZ(-15deg);
 }
 .visual::after {
   position: absolute; content: ""; inset: 69% 4% 5%;
-  background: radial-gradient(ellipse, #070606 21%, transparent 68%);
+  background: radial-gradient(ellipse, #0c0717 21%, transparent 68%);
   transform: rotate(-6deg);
 }
 .visual img {
@@ -68,13 +68,13 @@
 .caption, .caption a { display: flex; align-items: center; gap: 12px; }
 .caption { margin-right: auto; }
 .caption span, .caption em { font: 600 13px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
-.caption span { color: var(--brand); border-right: 1px solid var(--divider); padding-right: 16px; }
-.caption em { font-style: normal; color: #adabad; }
+.caption span { color: var(--highlight); border-right: 1px solid var(--divider); padding-right: 16px; }
+.caption em { font-style: normal; color: #cbc2df; }
 .caption a { min-height: 44px; font-size: 17px; font-weight: 650; }
 .caption a svg { color: var(--brand); }
 .picker button {
   display: grid; place-items: center; border: 1px solid #ffffff52;
-  height: 46px; width: 46px; border-radius: 50%; background: #0a0a0a29;
+  height: 46px; width: 46px; border-radius: 50%; background: #130e23aa;
 }
 @media (hover:hover) {
   .picker button:hover { color: var(--ink); background: var(--brand); border-color: transparent; }

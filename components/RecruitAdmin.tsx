@@ -136,7 +136,7 @@ export default function RecruitAdmin({
     <section className="mx-auto w-full max-w-7xl px-4 md:px-6">
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.28em] text-rm-blue">
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.28em] text-rm-brand">
             Admin Console
           </p>
           <h1 className="text-3xl font-black text-white md:text-5xl">
@@ -155,7 +155,7 @@ export default function RecruitAdmin({
             <div className="text-xs text-rm-gray">总报名</div>
           </div>
           <div className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3">
-            <div className="font-mono text-2xl font-black text-rm-blue">
+            <div className="font-mono text-2xl font-black text-rm-brand">
               {filteredEntries.length}
             </div>
             <div className="text-xs text-rm-gray">当前显示</div>
@@ -175,7 +175,7 @@ export default function RecruitAdmin({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="搜索姓名、组别、电话"
-              className="h-11 w-full rounded-lg border border-white/10 bg-rm-dark/80 pl-10 pr-3 text-sm text-white outline-none transition-colors placeholder:text-rm-gray/50 focus:border-rm-blue/50"
+              className="h-11 w-full rounded-lg border border-white/10 bg-rm-dark/80 pl-10 pr-3 text-sm text-white outline-none transition-colors placeholder:text-rm-gray/50 focus:border-rm-brand/50"
             />
           </label>
 
@@ -183,7 +183,7 @@ export default function RecruitAdmin({
             type="button"
             onClick={loadEntries}
             disabled={loading}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-rm-blue/40 bg-rm-blue/10 px-4 text-sm font-bold text-rm-blue transition-colors hover:bg-rm-blue/15 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-rm-brand/40 bg-rm-brand/10 px-4 text-sm font-bold text-rm-brand transition-colors hover:bg-rm-brand/15 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? (
               <RefreshCw className="h-4 w-4 animate-spin" />
@@ -197,7 +197,7 @@ export default function RecruitAdmin({
             type="button"
             onClick={exportCsv}
             disabled={!filteredEntries.length}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-rm-red/40 bg-rm-red/10 px-4 text-sm font-bold text-rm-red transition-colors hover:bg-rm-red/15 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-rm-highlight/40 bg-rm-highlight/10 px-4 text-sm font-bold text-rm-highlight transition-colors hover:bg-rm-highlight/15 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Download className="h-4 w-4" />
             导出
@@ -205,7 +205,7 @@ export default function RecruitAdmin({
         </div>
 
         {error && (
-          <div className="mt-3 rounded-lg border border-rm-red/30 bg-rm-red/10 px-4 py-2 text-sm text-rm-red">
+          <div className="mt-3 rounded-lg border border-rm-error/30 bg-rm-error/10 px-4 py-2 text-sm text-rm-error">
             {error}
           </div>
         )}
@@ -217,8 +217,8 @@ export default function RecruitAdmin({
                 key={group}
                 className={`rounded-full border px-3 py-1 text-xs font-bold ${
                   index % 2 === 0
-                    ? "border-rm-red/30 bg-rm-red/10 text-rm-red"
-                    : "border-rm-blue/30 bg-rm-blue/10 text-rm-blue"
+                    ? "border-rm-highlight/30 bg-rm-highlight/10 text-rm-highlight"
+                    : "border-rm-brand/30 bg-rm-brand/10 text-rm-brand"
                 }`}
               >
                 {group} {count}
@@ -258,7 +258,7 @@ export default function RecruitAdmin({
                   </td>
                   <td className="whitespace-nowrap px-4 py-3">{entry.email}</td>
                   <td className="whitespace-nowrap px-4 py-3">
-                    <span className="rounded-full border border-rm-blue/30 bg-rm-blue/10 px-2.5 py-1 text-xs font-bold text-rm-blue">
+                    <span className="rounded-full border border-rm-brand/30 bg-rm-brand/10 px-2.5 py-1 text-xs font-bold text-rm-brand">
                       {getRecruitGroupLabel(entry.group)}
                     </span>
                   </td>
@@ -271,7 +271,7 @@ export default function RecruitAdmin({
                         type="button"
                         onClick={() => deleteEntry(entry)}
                         disabled={deletingId === entry.id}
-                        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-rm-red/30 bg-rm-red/10 px-3 text-xs font-bold text-rm-red transition-colors hover:bg-rm-red/15 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-rm-error/30 bg-rm-error/10 px-3 text-xs font-bold text-rm-error transition-colors hover:bg-rm-error/15 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {deletingId === entry.id ? (
                           <RefreshCw className="h-3.5 w-3.5 animate-spin" />
@@ -301,7 +301,7 @@ export default function RecruitAdmin({
                     {formatTime(entry.createdAt)}
                   </p>
                 </div>
-                <span className="rounded-full border border-rm-blue/30 bg-rm-blue/10 px-2.5 py-1 text-xs font-bold text-rm-blue">
+                <span className="rounded-full border border-rm-brand/30 bg-rm-brand/10 px-2.5 py-1 text-xs font-bold text-rm-brand">
                   {getRecruitGroupLabel(entry.group)}
                 </span>
               </div>
@@ -316,7 +316,7 @@ export default function RecruitAdmin({
                   type="button"
                   onClick={() => deleteEntry(entry)}
                   disabled={deletingId === entry.id}
-                  className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-rm-red/30 bg-rm-red/10 text-sm font-bold text-rm-red transition-colors hover:bg-rm-red/15 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-rm-error/30 bg-rm-error/10 text-sm font-bold text-rm-error transition-colors hover:bg-rm-error/15 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {deletingId === entry.id ? (
                     <RefreshCw className="h-4 w-4 animate-spin" />

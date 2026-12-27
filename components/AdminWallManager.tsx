@@ -85,7 +85,7 @@ export default function AdminWallManager({
       </div>
 
       {error && (
-        <div className="mx-5 mt-4 rounded-lg border border-rm-red/30 bg-rm-red/10 px-3 py-2 text-sm text-rm-red">
+        <div className="mx-5 mt-4 rounded-lg border border-rm-error/30 bg-rm-error/10 px-3 py-2 text-sm text-rm-error">
           {error}
         </div>
       )}
@@ -100,11 +100,11 @@ export default function AdminWallManager({
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <span className="font-bold text-white">{message.nickname}</span>
                 {message.depth ? (
-                  <span className="rounded-full border border-rm-blue/30 bg-rm-blue/10 px-2 py-0.5 text-[10px] font-bold text-rm-blue">
+                  <span className="rounded-full border border-rm-brand/30 bg-rm-brand/10 px-2 py-0.5 text-[10px] font-bold text-rm-brand">
                     回复
                   </span>
                 ) : (
-                  <span className="rounded-full border border-rm-red/30 bg-rm-red/10 px-2 py-0.5 text-[10px] font-bold text-rm-red">
+                  <span className="rounded-full border border-rm-error/30 bg-rm-error/10 px-2 py-0.5 text-[10px] font-bold text-rm-error">
                     主留言
                   </span>
                 )}
@@ -125,7 +125,7 @@ export default function AdminWallManager({
             <div className="font-mono text-xs text-rm-gray">
               {formatTime(message.createdAt)}
             </div>
-            <div className="font-mono text-sm text-rm-blue">{message.likes} 赞</div>
+            <div className="font-mono text-sm text-rm-brand">{message.likes} 赞</div>
             {canDelete ? (
               <div className="flex gap-2">
                 {(message.status ?? "approved") === "pending" && (
@@ -147,7 +147,7 @@ export default function AdminWallManager({
                   type="button"
                   onClick={() => void deleteMessage(message.id)}
                   disabled={busyId === message.id}
-                  className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-rm-red/30 bg-rm-red/10 px-3 text-sm font-bold text-rm-red transition-colors hover:bg-rm-red/15 disabled:opacity-40"
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-rm-error/30 bg-rm-error/10 px-3 text-sm font-bold text-rm-error transition-colors hover:bg-rm-error/15 disabled:opacity-40"
                 >
                   {busyId === message.id ? (
                     <RefreshCw className="h-4 w-4 animate-spin" />

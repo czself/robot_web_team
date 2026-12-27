@@ -5,7 +5,7 @@
 }
 .results a:hover { background: #ffffff06; }
 .results strong { white-space: nowrap; }
-.results span { color: #98989b; font: 14px var(--mono); }
+.results span { color: var(--muted-ink); font: 14px var(--mono); }
 .results a:first-child strong, .results a:hover strong, .results svg { color: var(--brand); }
 .album { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .album a { display: block; position: relative; overflow: hidden; aspect-ratio: 4/3; background: var(--surface); }
@@ -15,7 +15,7 @@
   position: fixed; inset: 0; margin: auto; background: transparent; color: white;
   max-height: 100dvh; width: min(96vw,1200px); padding: 10px;
 }
-.viewer::backdrop { background: #050607f5; }
+.viewer::backdrop { background: #080612f6; }
 :global(body):has(.viewer[open]) { overflow: hidden; }
 .viewer button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #ffffff12; }
 .viewer button:hover { color: var(--brand); }

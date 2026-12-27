@@ -65,7 +65,9 @@ SMTP_TO=
 
 每位队员对应一个公开网址，如 `https://yz-control.top/card/shi-zhen`。向 NFC 标签写入单条 URL / URI 记录。翻面显示本人链接的二维码，存入通讯录会下载包含姓名、学校、战队、方向和本人网址的 vCard。名片页不调用登录或打卡接口。
 
-[队员牌数据](data/member-cards.ts)仅使用牌面姓名、拼音和方向，编号和各参赛阶段的职位不公开。拼音由网址中的 `slug` 显示为大写，写卡后请保持网址不变。共用图形来自 REV 02 队员牌的铜层与丝印，`public/cards/names/<slug>.svg` 是各自的姓名丝印，坐标系为 `0 0 58 85`。新增名片需要同时提供对应的姓名图形。任何拿到名片链接的人都可以查看并保存联系人。
+[队员牌数据](data/member-roster.mjs)仅使用牌面姓名、拼音和方向，编号和各参赛阶段的职位不公开。拼音由网址中的 `slug` 显示为大写，写卡后请保持网址不变。共用图形来自 REV 02 队员牌的铜层与丝印，`public/cards/names/<slug>.svg` 是各自的姓名丝印，坐标系为 `0 0 58 85`。新增名片需要同时提供对应的姓名图形。任何拿到名片链接的人都可以查看并保存联系人。
+
+运行 `npm run dev` 或 `npm run build` 时，[分享预览脚本](scripts/card-previews.mjs)会在启动前用姓名丝印生成各自的 1200 × 630 图片。更改名单或丝印后可执行 `npm run prebuild` 刷新 `public/cards/previews/`，生成结果由部署流程提供。
 
 ## NFC 打卡
 

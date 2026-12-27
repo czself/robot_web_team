@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Rotate3D } from "lucide-react";
+import { FlipHorizontal2, MoveHorizontal } from "lucide-react";
 import type { mount } from "./viewer";
 import styles from "./key.module.css";
 
@@ -57,11 +57,19 @@ export default function Keychain() {
         e.currentTarget.setPointerCapture(e.pointerId);
       }}
       onPointerMove={(e) => {
-        if (!e.isPrimary || start.current === null || !viewer.current) return;
+        if (!e.isPrimary || !viewer.current) return;
+        if (start.current === null) {
+          if (e.pointerType === "mouse") {
+            const rect = e.currentTarget.getBoundingClientRect();
+            viewer.current.hover((e.clientX - rect.left) / rect.width - .5);
+          }
+          return;
+        }
         const dx = e.clientX - start.current;
         if (Math.abs(dx) > 5) dragged.current = true;
         if (dragged.current) viewer.current.drag(dx);
       }}
+      onPointerLeave={() => viewer.current?.hover(0)}
       onLostPointerCapture={(e) => {
         if (!e.isPrimary) return;
         if (dragged.current) turn(false);
@@ -78,7 +86,8 @@ export default function Keychain() {
       />
       <canvas ref={canvas} aria-hidden="true" style={{ opacity: ready ? 1 : 0 }} />
       <span className={styles.gesture}>
-        <Rotate3D size={17} />{ready ? "拖动旋转 · 轻触翻面" : "轻触翻面"}
+        {ready && <span><MoveHorizontal size={16} />拖动旋转</span>}
+        <strong><FlipHorizontal2 size={16} />{reverse ? "翻到正面" : "翻到背面"}</strong>
       </span>
     </button>
   );

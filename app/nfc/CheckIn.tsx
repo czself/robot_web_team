@@ -78,7 +78,7 @@ export default function CheckIn() {
   }
 
   return (
-    <section aria-live="polite" className="rounded-2xl border border-white/10 bg-[#101419]/95 px-6 py-9 text-center shadow-2xl">
+    <section aria-live="polite" className="rounded-2xl border border-rm-brand/20 bg-rm-surface/95 px-6 py-9 text-center shadow-2xl">
       {view.kind === "done" && (
         <>
           <div className="mx-auto mb-6 grid size-20 place-items-center rounded-full border border-emerald-400/25 bg-emerald-400/10">
@@ -97,27 +97,27 @@ export default function CheckIn() {
       )}
       {view.kind === "waiting" && (
         <>
-          <LoaderCircle className="mx-auto mb-4 size-10 animate-spin text-rm-blue" />
+          <LoaderCircle className="mx-auto mb-4 size-10 animate-spin text-rm-brand" />
           <h2 className="text-xl font-bold">正在确认打卡…</h2>
         </>
       )}
       {view.kind === "empty" && (
         <>
-          <SmartphoneNfc className="mx-auto mb-5 size-12 text-rm-blue" />
+          <SmartphoneNfc className="mx-auto mb-5 size-12 text-rm-brand" />
           <h2 className="text-2xl font-bold">请碰一下打卡牌</h2>
           <p className="mt-3 text-sm leading-6 text-rm-gray">用手机背面靠近 NFC 打卡牌，打开手机提示的链接。</p>
         </>
       )}
       {view.kind === "error" && (
         <>
-          <CircleAlert className="mx-auto mb-5 size-12 text-amber-400" />
+          <CircleAlert className="mx-auto mb-5 size-12 text-rm-highlight" />
           <h2 className="text-2xl font-bold">打卡未确认</h2>
           <p role="alert" className="my-4 text-sm text-white/80">{view.message}</p>
-          <button onClick={submit} className="h-11 w-full rounded-lg bg-rm-blue font-bold text-black">重新打卡</button>
+          <button onClick={submit} className="h-11 w-full rounded-lg bg-rm-highlight font-bold text-black">重新打卡</button>
         </>
       )}
       {view.kind !== "waiting" && (
-        <Link prefetch={false} href="/portal" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-rm-blue">
+        <Link prefetch={false} href="/portal" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-rm-brand">
           进入队员空间 <ArrowRight className="size-4" />
         </Link>
       )}

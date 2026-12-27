@@ -3,7 +3,7 @@
 .choices { gap: 5px; }
 .choices button {
   border-bottom: 2px solid #fff2; font-size: 17px; height: 50px;
-  color: #b3b3b4; min-width: 104px; transition: color .2s,border-color .2s;
+  color: var(--muted-ink); min-width: 104px; transition: color .2s,border-color .2s;
 }
 .choices button[aria-pressed="true"] { color: var(--brand); border-color: currentColor; font-weight: 750; }
 .choices button:hover { color: white; }
@@ -13,7 +13,7 @@
 }
 .photos {
   position: relative; isolation: isolate; overflow: hidden; min-width: 0;
-  background: radial-gradient(ellipse at 50% 46%, #595959, #26272a 50%, #1b1c1f 90%);
+  background: radial-gradient(ellipse at 50% 46%, #62567a, #32274d 50%, #201934 90%);
   border: 1px solid #ffffff14; border-radius: 6px;
 }
 .photos img {
@@ -27,15 +27,15 @@
   color: transparent; -webkit-text-stroke: 1px #ffffff36; font-weight: 900; letter-spacing: -.07em;
 }
 .arrows { justify-content: center; gap: 20px; padding-bottom: 18px; font: 14px var(--mono); }
-.arrows span span { color: #a7a7a9; }
+.arrows span span { color: #b2a8c6; }
 .arrows button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #fff4; border-radius: 50%; }
 .arrows button:hover { background: #fff2; }
 .description > span { font: bold 14px var(--mono); letter-spacing: .2em; color: var(--brand); }
 .description h3 { font-size: clamp(27px, 3.3vw, 46px); font-weight: 800; margin: 6px 0 18px; }
-.description p { max-width: 31em; line-height: 1.9; font-size: 16px; color: #c1c2c3; }
+.description p { max-width: 31em; line-height: 1.9; font-size: 16px; color: #d1cadd; }
 .description dl { margin-top: 32px; }
 .description dl div { display: flex; justify-content: space-between; padding: 16px 0; border-top: 1px solid var(--divider); }
-.description dt { color: #b0b1b5; }
+.description dt { color: var(--muted-ink); }
 .description dd { font: 15px/1.6 var(--mono); }
 .description .tags { margin-top: 18px; color: var(--brand); font-size: 13px; }
 @media (max-width: 800px) {

@@ -1,4 +1,4 @@
-.season { background: #101114; border-bottom: 1px solid var(--divider); padding: 38px 0 18px; }
+.season { background: #161127; border-bottom: 1px solid var(--divider); padding: 38px 0 18px; }
 .heading, .models a { display: flex; gap: 18px; align-items: center; }
 .heading { padding-bottom: 18px; border-bottom: 1px solid var(--divider); }
 .heading h2 { font-size: 16px; font-weight: 750; letter-spacing: .07em; }

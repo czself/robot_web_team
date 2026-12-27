@@ -8,11 +8,20 @@ export default function PrintedBoard({ slug }: { slug: string }) {
     <>
       <svg viewBox="0 0 58 85" fillRule="evenodd" aria-hidden>
         <defs>
+          <path id="board" d={art.face} />
           <linearGradient id="graphite" x1="0" y1="0" x2=".85" y2="1">
-            <stop stopColor="#44464b" />
-            <stop offset=".27" stopColor="#202226" />
-            <stop offset=".72" stopColor="#0c0e12" />
-            <stop offset="1" stopColor="#24262b" />
+            <stop stopColor="#555b64" />
+            <stop offset=".25" stopColor="#20242b" />
+            <stop offset=".64" stopColor="#0a0c10" />
+            <stop offset=".83" stopColor="#1d2025" />
+            <stop offset="1" stopColor="#111418" />
+          </linearGradient>
+          <linearGradient id="lacquer" x1="0" y1="0" x2=".86" y2=".48">
+            <stop stopColor="var(--accent)" stopOpacity=".4" />
+            <stop offset=".07" stopColor="var(--accent)" stopOpacity=".09" />
+            <stop offset=".2" stopColor="#fff" stopOpacity="0" />
+            <stop offset=".9" stopColor="#fff" stopOpacity="0" />
+            <stop offset="1" stopColor="var(--accent)" stopOpacity=".16" />
           </linearGradient>
           <linearGradient id="foil" x1="0" y1="0" x2=".75" y2="1">
             <stop stopColor="#a25e38" />
@@ -35,13 +44,14 @@ export default function PrintedBoard({ slug }: { slug: string }) {
             <circle cx=".12" cy=".12" r=".08" fill="#fff" opacity=".12" />
           </pattern>
         </defs>
-        <path d={art.face} transform="translate(0 .8)" fill="url(#edge)" />
-        <path d={art.face} fill="url(#graphite)" stroke="#ffffff66" strokeWidth=".12" />
-        <path d={art.face} fill="url(#grain)" />
+        <use href="#board" transform="translate(0 .8)" fill="url(#edge)" />
+        <use href="#board" fill="url(#graphite)" stroke="#dddddd" strokeOpacity=".65" strokeWidth=".14" />
+        <use href="#board" fill="url(#grain)" />
+        <use href="#board" fill="url(#lacquer)" />
         <path d={art.traces} fill="#ffffff25" />
         <path d={art.coil} className={styles.coil} pathLength="1" fill="none" strokeWidth=".28" />
         <path d={art.copper} fill="url(#foil)" />
-        <path d={art.silk} fill="#fffdf7" />
+        <path d={art.silk} fill="#fffdf7" stroke="#fffdf7" strokeWidth=".023" />
         <rect x="24.09" y="16.16" width="5.2" height="5.2" rx=".65" fill="#331f15" />
         <rect x="24.5" y="16.57" width="4.38" height="4.38" rx=".55" fill="url(#chip)" stroke="#101010" strokeWidth=".24" />
       </svg>
