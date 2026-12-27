@@ -9,9 +9,9 @@ export const viewport: Viewport = {
 import localFont from "next/font/local";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import MotionProvider from "@/components/MotionProvider";
 import SiteChrome from "@/components/SiteChrome";
 import "./globals.css";
+import "./site.css";
 
 const geistSans = localFont({
   src: "../public/fonts/geist-latin.woff2",
@@ -30,12 +30,13 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://yz-control.top"),
   title: {
-    default: "YZ Control | RoboMaster 2026",
+    default: "YZ CONTROL · 豫章师范学院 RoboMaster 战队",
     template: "%s · YZ Control",
   },
   description:
-    "YZ Control 是豫章师范学院 RoboMaster 战队，专注机器人机械设计与电控开发；视觉自瞄和控制算法归入电控方向。",
-  keywords: ["RoboMaster", "3v3", "步兵对抗赛", "YZ Control", "机器人", "战队", "招新", "RM2026"],
+    "豫章师范学院 YZ CONTROL 战队官网。了解 2027 新步兵与重装的研发方向，查看 2026 赛场实拍、机械与电控训练路线，报名加入战队。",
+  keywords: ["RoboMaster", "3v3", "步兵对抗赛", "YZ Control", "机器人", "战队", "招新", "豫章师范学院"],
+  icons: { icon: "/key/crest.svg" },
   openGraph: {
     title: "YZ Control | 豫章师范学院 RoboMaster 战队",
     description:
@@ -45,9 +46,9 @@ export const metadata: Metadata = {
     locale: "zh_CN",
     images: [
       {
-        url: "/images/gallery/gallery-02.jpg",
-        width: 1920,
-        height: 1080,
+        url: "/images/gallery/gallery-10.jpg",
+        width: 1600,
+        height: 1067,
         alt: "YZ Control RoboMaster 战队",
       },
     ],
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "YZ Control | 豫章师范学院 RoboMaster 战队",
     description: "用代码与工程实践打造能上场的 RoboMaster 机器人。",
-    images: ["/images/gallery/gallery-02.jpg"],
+    images: ["/images/gallery/gallery-10.jpg"],
   },
 };
 
@@ -65,14 +66,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="zh-CN"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#0A0A0A] text-white">
-        <MotionProvider>
-          <SiteChrome><Navbar /></SiteChrome>
-          <div className="flex-1">{children}</div>
-          <SiteChrome><Footer /></SiteChrome>
-        </MotionProvider>
+        <SiteChrome><Navbar /></SiteChrome>
+        <div className="flex-1">{children}</div>
+        <SiteChrome><Footer /></SiteChrome>
       </body>
     </html>
   );

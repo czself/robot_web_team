@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { Gamepad2, Cpu, Target, Shield, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "3v3 机甲模拟器",
   description:
-    "在浏览器中体验 RMUL2026 3V3 机甲大师高校联盟赛：组装英雄、步兵、哨兵，进入实时对战仿真。",
+    "体验 RMUL 2026 高校联盟赛，组装英雄、步兵和哨兵，在浏览器里进行实时对战。",
   openGraph: {
     title: "3v3 机甲模拟器 · YZ Control",
     description: "组装模块、配置战术、在浏览器中运行 3V3 对战仿真。",
@@ -27,7 +27,7 @@ const features = [
   {
     icon: Shield,
     title: "哨兵编程",
-    desc: "为哨兵编写预设程序或使用内置战术：前线防御、补给区巡逻、控制区压制。",
+    desc: "为哨兵编写程序，或选用前线防御、补给区巡逻、控制区压制。",
   },
   {
     icon: Zap,
@@ -38,81 +38,45 @@ const features = [
 
 export default function SimulatorPage() {
   return (
-    <main className="pt-24 pb-20 min-h-screen">
-      <section className="relative max-w-5xl mx-auto px-6 py-16 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-rm-blue/30 bg-rm-blue/10 text-rm-blue text-sm mb-6">
-          <Gamepad2 className="h-4 w-4" />
-          <span>浏览器端仿真</span>
-        </div>
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
-          RMUL2026{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-rm-red to-rm-blue">
-            3V3 机甲模拟器
-          </span>
-        </h1>
-        <p className="text-lg text-rm-gray max-w-2xl mx-auto mb-10">
-          无需安装任何软件，在浏览器中完成机体组装并进入 3V3 实时对战仿真。
-          适合用于理解机器人配置、弹道机制与基础战术决策。
-        </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link
-            href="/simulator.html"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-rm-red hover:bg-red-700 text-white font-semibold rounded-lg transition-colors"
-          >
-            <Gamepad2 className="h-5 w-5" />
-            启动模拟器
-          </Link>
-          <a
-            href="https://www.robomaster.com/zh-CN"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 border border-white/15 hover:border-rm-blue/50 text-white font-semibold rounded-lg transition-colors"
-          >
-            了解 RoboMaster ↗
-          </a>
-        </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="p-6 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition-colors"
-            >
-              <div className="w-10 h-10 rounded-lg bg-rm-blue/10 flex items-center justify-center text-rm-blue mb-4">
-                <feature.icon className="h-5 w-5" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-              <p className="text-rm-gray leading-relaxed">{feature.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="max-w-4xl mx-auto px-6 mt-16">
-        <div className="p-6 rounded-xl border border-white/10 bg-white/[0.03]">
-          <h2 className="text-xl font-semibold mb-4">操作说明</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-rm-gray">
-            <div>
-              <strong className="text-white">移动与选择</strong>
-              <ul className="mt-2 space-y-1 list-disc list-inside">
-                <li>WASD：移动当前选中机器人</li>
-                <li>鼠标左键：选中己方机器人 / 瞄准射击</li>
-                <li>空格键：在英雄与步兵之间切换</li>
-              </ul>
-            </div>
-            <div>
-              <strong className="text-white">战斗与策略</strong>
-              <ul className="mt-2 space-y-1 list-disc list-inside">
-                <li>Q：切换自转模式</li>
-                <li>R：在己方补给区购买弹药</li>
-                <li>哨兵仅由预设程序控制，可自定义逻辑</li>
-              </ul>
+    <main className="site-main">
+      <div className="site-width site-section">
+        <section className="grid items-center gap-8 lg:grid-cols-2">
+          <div>
+            <p className="site-kicker">RMUL 2026 / Simulator</p>
+            <h1 className="site-title">3v3 机甲模拟器</h1>
+            <p className="site-copy">组装英雄、步兵和哨兵，配置战术，直接在浏览器里开一局。推荐使用电脑和键鼠操作。</p>
+            <div className="site-actions">
+              <a href="/simulator.html" className="site-action">启动模拟器 <Gamepad2 size={20} /></a>
+              <a className="site-action secondary" href="#controls">查看操作说明</a>
             </div>
           </div>
-        </div>
-      </section>
+          <Image src="/images/gallery/gallery-08.jpg" alt="比赛中的英雄和步兵机器人" width={1600} height={1067}
+            sizes="(max-width: 1024px) 90vw, 46vw" loading="eager" className="rounded-md" />
+        </section>
+        <section className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4 py-14">
+          {features.map(({ icon: Icon, title, desc }) => (
+            <article key={title} className="border-t border-white/20 pt-6">
+              <h2 className="flex gap-3 font-bold text-xl items-center"><Icon color="var(--brand)" size={24} />{title}</h2>
+              <p className="site-copy">{desc}</p>
+            </article>
+          ))}
+        </section>
+        <section id="controls" className="border-t border-white/15 pt-10">
+          <p className="site-kicker">Controls</p>
+          <h2 className="site-title">操作说明</h2>
+          <dl className="mt-8 grid md:grid-cols-2 gap-x-12">
+            {[
+              ["W A S D", "移动当前选中的机器人"], ["鼠标左键", "选中己方机器人或瞄准射击"],
+              ["空格", "在英雄与步兵之间切换"], ["Q", "切换自转模式"],
+              ["R", "在己方补给区购买弹药"], ["哨兵", "由预设程序控制，支持自定义逻辑"],
+            ].map(([key, value]) => (
+              <div className="flex gap-5 border-t border-white/15 py-4" key={key}>
+                <dt className="w-22 shrink-0 font-mono text-orange-400">{key}</dt><dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
     </main>
   );
 }

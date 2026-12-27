@@ -1,0 +1,12 @@
+.story {
+  display: grid; grid-template-columns: 42% 51%; gap: 7%; align-items: center;
+}
+.story img { width: 100%; aspect-ratio: 1.72; object-fit: cover; border-radius: 5px; }
+.story h2 { font-size: clamp(32px,3.25vw,52px); }
+.story a { margin-top: 22px; }
+.results { background: var(--surface); border-block: 1px solid var(--divider); }
+@media(max-width:800px) {
+  .story { grid-template-columns: 100%; gap: 22px; }
+  .story img { aspect-ratio: 1.5; }
+  .story a { margin-top: 12px; }
+}

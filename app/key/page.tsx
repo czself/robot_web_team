@@ -4,12 +4,13 @@ import Link from "next/link";
 import { ArrowDown, ArrowUp, ArrowUpRight, Nfc } from "lucide-react";
 import Keychain from "./Keychain";
 import ShareLink from "@/components/ShareLink";
-import Lineup from "./Lineup";
+import NewSeason from "@/components/NewSeason";
+import Robots from "@/components/Robots";
 import letters from "./letters.json";
 import styles from "./key.module.css";
 
 const title = "YZ CONTROL · 队徽钥匙扣";
-const description = "转动豫章师范学院 RoboMaster 战队的 NFC 钥匙扣，看看我们带上赛场的三台机器人。";
+const description = "转动豫章师范学院 RoboMaster 战队的 NFC 钥匙扣，看看 2026 赛场实拍和 2027 新步兵、重装的研发方向。";
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
@@ -71,7 +72,8 @@ export default function KeyPage() {
           </div>
         </div>
       </section>
-      <Lineup />
+      <Robots />
+      <NewSeason />
       <section className={styles.team}>
         <Image src="/images/gallery/gallery-10.jpg" alt="YZ Control 战队国赛合影" fill sizes="100vw" />
         <div className={styles.wrap}>

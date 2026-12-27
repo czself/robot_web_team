@@ -1,208 +1,87 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-
-const titles = [
-  "YZ CONTROL",
-  "以代码铸甲",
-  "用钢铁为刃",
-  "战场见",
-];
-
-interface Particle {
-  id: number;
-  x: number;
-  y: number;
-  duration: number;
-  delay: number;
-}
-
-function createParticles(width: number, height: number): Particle[] {
-  return Array.from({ length: 20 }, (_, i) => ({
-    id: i,
-    x: (((i * 37 + 11) % 100) / 100) * width,
-    y: (((i * 53 + 19) % 100) / 100) * height,
-    duration: 3 + (i % 5) * 0.8,
-    delay: (i % 7) * 0.7,
-  }));
-}
+import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { robots } from "@/data/robots";
+import letters from "@/app/key/letters.json";
+import styles from "./hero.module.css";
 
 export default function Hero() {
-  const [titleIndex, setTitleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [particles] = useState<Particle[]>(() => createParticles(1440, 900));
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const currentTitle = titles[titleIndex];
-    let timeout: ReturnType<typeof setTimeout> | undefined;
-
-    if (!isDeleting && displayText === currentTitle) {
-      timeout = setTimeout(() => setIsDeleting(true), 2000);
-    } else if (isDeleting && displayText === "") {
-      timeout = setTimeout(() => {
-        setIsDeleting(false);
-        setTitleIndex((prev) => (prev + 1) % titles.length);
-      }, 0);
-    } else {
-      timeout = setTimeout(
-        () => {
-          setDisplayText(
-            isDeleting
-              ? currentTitle.slice(0, displayText.length - 1)
-              : currentTitle.slice(0, displayText.length + 1)
-          );
-        },
-        isDeleting ? 40 : 80
-      );
-    }
-
-    return () => {
-      if (timeout) clearTimeout(timeout);
-    };
-  }, [displayText, isDeleting, titleIndex]);
+  const [index, setIndex] = useState(0);
+  const startX = useRef<number | null>(null);
+  const robot = robots[index];
+  function step(direction: number) {
+    setIndex((i) => (i + robots.length + direction) % robots.length);
+  }
 
   return (
-    <section
-      ref={containerRef}
-      className="relative h-screen flex items-center justify-center overflow-hidden"
-    >
-      <div className="absolute inset-0">
-        <Image
-          src="/hero-bg.jpg"
-          alt=""
-          fill
-          className="object-cover"
-          sizes="100vw"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/60 to-black/90" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(10,10,10,0.85)_70%)]" />
-      </div>
-
-      <div className="absolute inset-0 bg-grid opacity-40" />
-
-      <div className="absolute inset-0 bg-radial-glow" />
-
-      <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-        <div className="absolute top-20 left-10 w-px h-32 bg-gradient-to-b from-transparent via-rm-red/30 to-transparent" />
-        <div className="absolute top-40 right-20 w-px h-48 bg-gradient-to-b from-transparent via-rm-blue/20 to-transparent" />
-        <div className="absolute bottom-40 left-1/4 w-32 h-px bg-gradient-to-r from-transparent via-rm-red/20 to-transparent" />
-        <div className="absolute bottom-60 right-1/3 w-48 h-px bg-gradient-to-r from-transparent via-rm-blue/15 to-transparent" />
-      </div>
-
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        {particles.map((p) => (
-          <span
-            key={p.id}
-            className={`hero-particle absolute w-1 h-1 rounded-full ${p.id % 2 === 0 ? "bg-rm-red/40" : "bg-rm-blue/40"}`}
-            style={{
-              left: p.x,
-              top: p.y,
-              animationDuration: `${p.duration}s`,
-              animationDelay: `${p.delay}s`,
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="relative z-10 text-center px-6 max-w-4xl">
-        <motion.div
-          initial={{ scale: 0.5, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-8"
-        >
-          <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-rm-red/15 to-rm-blue/15 border border-rm-red/30 flex items-center justify-center animate-glow-pulse relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-rm-red/20 via-transparent to-rm-blue/20" />
-            <span className="relative text-3xl font-black bg-gradient-to-br from-rm-red to-rm-blue bg-clip-text text-transparent">YZ</span>
-          </div>
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
-          className="text-sm tracking-[0.3em] uppercase mb-6"
-        >
-          <span className="text-rm-red">YZ</span>{" "}
-          <span className="text-rm-gray">Control</span>{" "}
-          <span className="text-rm-blue">Robotics</span>
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="mb-8"
-        >
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight drop-shadow-[0_0_24px_rgba(0,0,0,0.8)]">
-            <span className="bg-gradient-to-r from-rm-red via-white to-rm-blue bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(255,255,255,0.35)]">{displayText}</span>
-            <span className="inline-block w-[3px] h-[0.8em] bg-gradient-to-b from-rm-red to-rm-blue ml-2 align-middle" style={{ animation: "typing-cursor 1s step-end infinite" }} />
+    <section className={styles.hero} id="robots" aria-label="YZ CONTROL 战队和机器人">
+      <div className={`site-width ${styles.layout}`}>
+        <div className={styles.title}>
+          <p className="site-kicker">RoboMaster Team <span> / </span> Est. 2025</p>
+          <h1>
+            <span className="sr-only">YZ CONTROL</span>
+            <svg viewBox="0 0 9.91 3.4" preserveAspectRatio="none" aria-hidden>
+              <path fill="var(--brand)" d={letters.yz} />
+            </svg>
+            <svg viewBox="9.8 0 34.2 3.4" preserveAspectRatio="none" aria-hidden>
+              <path fill="currentColor" fillRule="evenodd" d={letters.control} />
+            </svg>
           </h1>
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7, duration: 0.6 }}
-          className="text-lg md:text-xl text-white/90 mb-12 max-w-2xl mx-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]"
-        >
-          RoboMaster 2026 · 步兵对抗赛 & 3v3
-          <br />
-          <span className="text-rm-red font-medium">从 STM32 到 AI 自瞄，零基础也能成为机甲大师</span>
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9, duration: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
-        >
-          <Link
-            href="/#about"
-            className="px-8 py-3.5 bg-rm-red hover:bg-red-700 text-white font-medium rounded transition-all hover:shadow-[0_0_30px_rgba(217,4,41,0.4)]"
-          >
-            探索更多
-          </Link>
-          <Link
-            href="/recruit"
-            className="px-8 py-3.5 border border-white/20 hover:border-rm-red/50 text-white font-medium rounded transition-all hover:shadow-[0_0_20px_rgba(217,4,41,0.2)]"
-          >
-            加入我们
-          </Link>
-          <a
-            href="https://www.robomaster.com/zh-CN"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-8 py-3.5 border border-rm-blue/40 hover:border-rm-blue text-rm-blue hover:bg-rm-blue/10 font-medium rounded transition-all hover:shadow-[0_0_24px_rgba(0,200,255,0.25)]"
-          >
-            RM 官网 ↗
-          </a>
-        </motion.div>
+          <p className={styles.school}>豫章师范学院机甲大师战队</p>
+        </div>
+        <div className={styles.visual} data-model={robot.id}
+          onPointerDown={(e) => {
+            if (e.isPrimary && e.button === 0) {
+              startX.current = e.clientX;
+              e.currentTarget.setPointerCapture(e.pointerId);
+            }
+          }}
+          onPointerCancel={() => { startX.current = null; }}
+          onPointerUp={(e) => {
+            if (!e.isPrimary || startX.current === null) return;
+            const dx = e.clientX - startX.current;
+            if (Math.abs(dx) > 36) step(dx < 0 ? 1 : -1);
+            startX.current = null;
+          }}>
+          <div className={styles.light} aria-hidden />
+          <svg className={styles.streaks} viewBox="0 0 700 600" aria-hidden>
+            <defs>
+              <linearGradient id="stripe" x1="0" x2=".2" y1="0" y2=".96">
+                <stop stopColor="#ff9857" /><stop offset=".45" stopColor="#ff5e10" />
+                <stop offset="1" stopColor="#ed4500" stopOpacity="0" />
+              </linearGradient>
+              <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+                <rect width="1.2" height="5" fill="#ff732e" />
+              </pattern>
+            </defs>
+            <path fill="url(#hatch)" d="M348 48h34L17 550h-34zM634 48h20L289 550h-20z" />
+            <path fill="url(#stripe)" d="M405 48h156L196 550H40zM575 48h43L253 550h-43z" />
+          </svg>
+          <div className={styles.floor} aria-hidden />
+          <Image
+            key={robot.id} src={robot.images[0]} alt={`YZ Control 2026 赛季${robot.nameCn}实拍`}
+            width={1000} height={1000} sizes="(max-width: 800px) 96vw, (max-width: 1500px) 51vw, 760px"
+            loading="eager" fetchPriority="high" draggable={false}
+          />
+        </div>
+        <div className={styles.actions}>
+          <Link href="/recruit" className="site-action" prefetch={false}>立即报名 <ArrowUpRight size={19} /></Link>
+          <a href="#season" className="site-action secondary">2027 新车 <ArrowDown size={17} /></a>
+        </div>
+        <div className={styles.picker}>
+          <div className={styles.caption} aria-live="polite" aria-atomic="true">
+            <span>2026 实拍</span>
+            <Link href={`/about?robot=${robot.id}#robots`} prefetch={false}>
+              {robot.nameCn} <em>{robot.name}</em> <ArrowUpRight size={16} />
+            </Link>
+          </div>
+          <button type="button" aria-label="上一台机器人" onClick={() => step(-1)}><ChevronLeft size={20} /></button>
+          <button type="button" aria-label="下一台机器人" onClick={() => step(1)}><ChevronRight size={20} /></button>
+        </div>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <a href="#about" className="flex flex-col items-center gap-2 text-rm-gray hover:text-white transition-colors">
-          <span className="text-xs tracking-widest uppercase">Scroll</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-5 h-8 border border-rm-gray/50 rounded-full flex justify-center pt-1"
-          >
-            <div className="w-1 h-2 bg-rm-gray rounded-full" />
-          </motion.div>
-        </a>
-      </motion.div>
     </section>
   );
 }

@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  MIN_PASSWORD_LENGTH,
   safeInternalPath,
   validatePassword,
 } from "@/lib/security";

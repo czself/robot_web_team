@@ -6,14 +6,14 @@
 - **把访问权限落实到服务端。** [认证逻辑](lib/auth.ts)区分队员与管理员。账号停用、重置密码或权限变化时，[会话存储](lib/session-store.ts)撤销原会话。
 - **验证关键流程。** [Vitest 用例](__tests__/)覆盖认证、会话和存储行为，[持续集成](.github/workflows/ci.yml)执行代码检查、类型检查、测试和构建。
 
-[公开官网](https://czself.github.io/robot_web_team/) · [本地开发](#本地开发) · [业务流程与手动验收](#业务流程与手动验收)
+[公开官网](https://yz-control.top/) · [本地开发](#本地开发) · [业务流程与手动验收](#业务流程与手动验收)
 
 ## 技术栈
 
 | 层级 | 技术 | 源码与用途 |
 | --- | --- | --- |
 | 页面与接口 | Next.js 16 App Router、React 19、TypeScript | [app/](app/)组织公开页和队员门户，[Route Handlers](app/api/)处理报名、留言及队内操作 |
-| 界面 | Tailwind CSS 4、Framer Motion | [components/](components/)提供复用组件和交互动效 |
+| 界面 | Tailwind CSS 4、CSS Modules、Three.js | [components/](components/)提供导航、机器人切换、图片预览和报名表单，钥匙扣按需加载 3D 模型 |
 | 账号与会话 | TypeScript、Vercel KV | [auth.ts](lib/auth.ts)处理认证规则，[session-store.ts](lib/session-store.ts)管理会话，[kv.ts](lib/kv.ts)封装存储 |
 | 报名通知 | Nodemailer、SMTP | [报名接口](app/api/recruit/route.ts)接入报名处理与邮件通知 |
 | 验证 | Vitest、ESLint、TypeScript | [测试目录](__tests__/)覆盖账号认证、会话、CSRF 检查与 KV 行为 |
@@ -85,6 +85,10 @@ SMTP_TO=
 - 不开放游客自助注册，也不提供固定默认账号或默认密码。
 
 ## 业务流程与手动验收
+
+首页与队徽专页使用[同一份机器人数据](data/robots.ts)。修改照片或参数后，在手机上横滑首页实车，点机型名称查看对应详情。证书清单来自[赛季战绩](data/awards.ts)。[技术方向](data/members.ts)与[培养路线](data/tech-star.ts)按方向标识对应，检查从两个方向进入报名表时的默认选项。
+
+[2027 赛季新车](data/season.ts)单独维护，独立介绍页为 `/robots/infantry-2027` 和 `/robots/heavy-2027`。两个 SVG 只用于说明研发方向。更新实拍时保留原有网址，并核对页面的赛季标签。
 
 | 场景 | 流程与观察点 |
 | --- | --- |

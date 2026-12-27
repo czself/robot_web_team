@@ -3,7 +3,7 @@ export interface Award {
   title: string;
   event: string;
   level: "national" | "provincial" | "regional";
-  certificate?: string;
+  certificate: string;
 }
 
 export const awards: Award[] = [
@@ -38,6 +38,7 @@ export const awards: Award[] = [
 ];
 
 export const timeline = [
-  { year: "2025", events: ["战队成立", "步兵 V1 首次亮相", "首战即国二国三"] },
-  { year: "2026", events: ["步兵 V2 升级", "3v3 赛制转型", "哨兵自主系统开发"] },
+  { year: "2025", events: ["战队成立", "步兵 V1 首次亮相"] },
+  { year: "2026", events: ["步兵 V2 升级", "参加 3v3 与步兵对抗赛", "开发哨兵自主系统"] },
+  { year: "2027 赛季", events: ["新步兵与重装研发"] },
 ];

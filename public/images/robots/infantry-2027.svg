@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 408" fill="none" stroke="#f7f4ed" stroke-width="2.4" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="panel" x2="0.15" y2="1"><stop stop-color="#494b4f"/><stop offset="1" stop-color="#15171a"/></linearGradient>
+    <pattern id="slots" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="skewX(-27)"><path d="M2 0v10" stroke="#f77a36" stroke-width="5"/></pattern>
+    <g id="wheel">
+      <circle r="62" fill="#101113" stroke="#74777a"/>
+      <circle r="54" stroke="#ddd8cf" stroke-width="12" stroke-dasharray="17.45 3.75"/>
+      <circle r="43" fill="url(#panel)" stroke="#ff782f"/>
+      <circle r="32" stroke-width="10" stroke-dasharray="19 6" stroke="#0b0c0f"/>
+      <circle r="20" fill="#141517"/><circle r="10" stroke="#ff823b" stroke-width="4"/>
+      <circle r="16" stroke="#d8d6cf" stroke-dasharray="2 10.56"/>
+    </g>
+    <g id="bolt"><circle r="4" fill="#16171a" stroke="#989a9c"/><path d="M-2 0h4" stroke-width="1"/></g>
+  </defs>
+  <g stroke-width="1" stroke="#b3b4bb" opacity=".38" stroke-dasharray="5 7">
+    <path d="M50 301H626M339 24V381M201 196V374M479 196V374M40 106H604"/>
+    <circle cx="339" cy="147" r="118"/>
+  </g>
+  <path d="M62 364H618M83 371H311M460 371H544" stroke="#777a80" stroke-width="1.25"/>
+  <g fill="url(#panel)">
+    <path d="M103 276l25-44 105-12 13-18h187l16 21 91 9 35 44-20 30H119z"/>
+    <path d="M125 239h423l14 20H117z"/>
+    <path d="M158 229l17-23h39l12 23m240 0 14-23h40l12 23"/>
+    <path d="M241 247l43 74h109l49-74z" fill="#141619" stroke="#92969c"/>
+    <path d="M273 303l-9-52h151l-11 52z" stroke="#ff732e"/>
+    <path d="M236 220l31-42h143l33 42z"/>
+    <path d="M294 181V94h90l30 32-25 55z"/>
+    <path d="M208 72h226l20 16v52l-20 13H202l-13-24V89z"/>
+    <path d="M242 72l18-23h98l16 23z" stroke="#aaa"/>
+    <path d="M193 92h-25l-7 12v22l7 6h25z" fill="#0b0c0f"/>
+    <path d="M165 91h-16v45h16zM433 87h30v28h-30z"/>
+    <path d="M212 87h73v52h-73z" fill="#0a0c0e" stroke="#ff732e"/>
+  </g>
+  <path d="M245 228h188M273 190h130M286 198h112M155 249h73M454 249h63" stroke="#ff702d" stroke-width="5"/>
+  <path d="M295 209h94l10 13H284zM375 86h46v42h-46z" fill="url(#slots)" stroke="none"/>
+  <path d="M129 256H89v34h27M551 256h40v34h-27" stroke="#ff702d" stroke-width="6"/>
+  <circle cx="337" cy="119" r="39" fill="#101113"/><circle cx="337" cy="119" r="31" stroke="#ff732e" stroke-width="5"/>
+  <circle cx="337" cy="119" r="18" fill="url(#panel)"/><circle cx="337" cy="119" r="6"/>
+  <circle cx="240" cy="113" r="15" stroke="#ffb880"/><circle cx="240" cy="113" r="6" fill="#ff702d" stroke="none"/>
+  <path d="M166 65a156 156 0 0 1 156-31m-158 31 20 1m-20-1 6-20M461 158q28-34 19-77l-7 16m7-16 12 12" stroke="#ff702d"/>
+  <path d="M415 149q32 41 67 39t45 36M415 144q39 36 71 35t52 46" stroke="#a1a4a6" stroke-width="3"/>
+  <use href="#wheel" x="201" y="301"/><use href="#wheel" x="479" y="301"/>
+  <use href="#bolt" x="223" y="80"/><use href="#bolt" x="403" y="141"/><use href="#bolt" x="281" y="267"/><use href="#bolt" x="396" y="267"/>
+  <path d="M311 270l12-13h11v18l14-18h15l-24 29h-14v-20l-4 4z" fill="white" stroke="none"/>
+  <path d="M325 289h13l-13 15-4-10z" fill="#ff732e" stroke="none"/>
+  <path d="M280 337h119m-119 0 12-7m-12 7 12 7m107-7-12-7m12 7-12 7" stroke="#ff732e"/>
+</svg>

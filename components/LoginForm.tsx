@@ -47,18 +47,18 @@ export default function LoginForm({ onCheckInLogin }: {
 
   return (
     <div className="relative overflow-hidden rounded-lg border border-white/10 bg-white/[0.03] p-5 md:p-7">
-      <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-rm-red/10 blur-3xl" />
-      <div className="absolute -bottom-16 -left-16 h-44 w-44 rounded-full bg-rm-blue/10 blur-3xl" />
+      <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-orange-500/10 blur-3xl" />
+      <div className="absolute -bottom-16 -left-16 h-44 w-44 rounded-full bg-orange-400/10 blur-3xl" />
 
       <form className="relative" onSubmit={submit}>
-        <p className="mb-3 text-xs uppercase tracking-[0.28em] text-rm-blue">
+        <p className="mb-3 text-xs uppercase tracking-[0.28em] text-orange-400">
           Member Access
         </p>
         <h2 className="text-3xl font-black text-white">队员登录</h2>
         <p className="mt-3 text-sm leading-7 text-rm-gray">
           {onCheckInLogin
             ? "请用自己的队员账号登录。登录后自动打卡，无需再碰一次。"
-            : "游客可以继续浏览公开官网。队员从这里登录后可查看队内资料和后台记录。"}
+            : "没有队员账号？请联系战队管理员。"}
         </p>
 
         <div className="mt-7 space-y-4">
@@ -74,7 +74,7 @@ export default function LoginForm({ onCheckInLogin }: {
               onChange={(e) => setUsername(e.target.value)}
               inputMode="numeric"
               placeholder="学号 / 用户名"
-              className="h-11 w-full rounded-lg border border-white/10 bg-rm-dark/70 pl-10 pr-3 text-sm text-white outline-none transition-colors placeholder:text-rm-gray/50 focus:border-rm-blue/50"
+              className="h-11 w-full rounded-lg border border-white/10 bg-rm-dark/70 pl-10 pr-3 text-sm text-white outline-none transition-colors placeholder:text-rm-gray/50 focus:border-orange-400"
             />
           </label>
 
@@ -90,7 +90,7 @@ export default function LoginForm({ onCheckInLogin }: {
               onChange={(e) => setPassword(e.target.value)}
               type="password"
               placeholder="密码"
-              className="h-11 w-full rounded-lg border border-white/10 bg-rm-dark/70 pl-10 pr-3 text-sm text-white outline-none transition-colors placeholder:text-rm-gray/50 focus:border-rm-red/50"
+              className="h-11 w-full rounded-lg border border-white/10 bg-rm-dark/70 pl-10 pr-3 text-sm text-white outline-none transition-colors placeholder:text-rm-gray/50 focus:border-orange-400"
             />
           </label>
         </div>
@@ -107,7 +107,7 @@ export default function LoginForm({ onCheckInLogin }: {
         <button
           type="submit"
           disabled={!username.trim() || !password || loading}
-          className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-rm-red px-5 text-sm font-bold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+          className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--brand)] px-5 text-sm font-bold text-black transition-colors hover:bg-orange-300 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <LogIn className="h-4 w-4" />
           {loading ? "登录中..." : onCheckInLogin ? "登录并打卡" : "进入队员空间"}

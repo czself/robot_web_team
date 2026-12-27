@@ -1,0 +1,22 @@
+.season { background: #101114; border-bottom: 1px solid var(--divider); padding: 38px 0 18px; }
+.heading, .models a { display: flex; gap: 18px; align-items: center; }
+.heading { padding-bottom: 18px; border-bottom: 1px solid var(--divider); }
+.heading h2 { font-size: 16px; font-weight: 750; letter-spacing: .07em; }
+.heading span { color: var(--muted-ink); font-size: 13px; }
+.models { display: grid; gap: 5%; grid-template-columns: 1fr 1fr; }
+.models a { padding: 14px 0; }
+.models a:hover { color: var(--brand); }
+.models a:hover img { transform: translateY(-4px); }
+.models img { width: 38%; transition: transform .2s; }
+.models h3 { font-size: clamp(20px,1.9vw,29px); font-weight: 750; }
+.models p { color: var(--muted-ink); font-size: 14px; margin-top: 7px; }
+.models svg { margin-left: auto; color: var(--brand); }
+@media(max-width:800px) {
+  .season { padding: 25px 0 10px; }
+  .heading { justify-content: space-between; gap: 6px; padding-bottom: 14px; }
+  .models { grid-template-columns: 1fr; gap: 0; }
+  .models a { gap: 12px; }
+  .models a + a { border-top: 1px solid var(--divider); }
+  .models img { width: min(36%,164px); }
+  .models p { font-size: 13px; }
+}

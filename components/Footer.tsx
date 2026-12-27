@@ -1,45 +1,23 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import Brand from "./Brand";
+
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/5 bg-[#0A0A0A] py-10 px-6">
-      <div className="absolute inset-0 bg-grid opacity-10" />
-      <div className="relative max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded bg-gradient-to-br from-rm-red to-rm-blue flex items-center justify-center font-bold text-xs">
-            YZ
-          </div>
-          <span className="text-sm font-bold tracking-wider">
-            YZ CONTROL
-          </span>
+    <footer className="site-footer">
+      <div className="site-width">
+        <div>
+          <Link href="/" prefetch={false} aria-label="YZ Control 首页"><Brand /></Link>
+          <p>© {new Date().getFullYear()} 豫章师范学院 RoboMaster 战队</p>
         </div>
-
-        <div className="flex items-center gap-6 text-sm text-rm-gray">
-          <a
-            href="https://www.robomaster.com/zh-CN"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-rm-blue transition-colors"
-          >
-            RoboMaster
+        <nav aria-label="页脚导航">
+          <Link href="/about#gallery" prefetch={false}>战队相册</Link>
+          <Link href="/key" prefetch={false}>队徽钥匙扣</Link>
+          <Link href="/teams" prefetch={false}>联盟赛名单</Link>
+          <a href="https://www.robomaster.com/zh-CN" target="_blank" rel="noopener noreferrer">
+            RoboMaster 官网 <ArrowUpRight size={14} />
           </a>
-          <a
-            href="https://space.bilibili.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-rm-red transition-colors"
-          >
-            B站
-          </a>
-          <a
-            href="/recruit"
-            className="hover:text-rm-red transition-colors"
-          >
-            加入我们
-          </a>
-        </div>
-
-        <p className="text-xs text-rm-gray/50">
-          &copy; {new Date().getFullYear()} YZ Control. All rights reserved.
-        </p>
+        </nav>
       </div>
     </footer>
   );

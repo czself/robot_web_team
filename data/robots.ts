@@ -5,7 +5,7 @@ export interface Robot {
   description: string;
   specs: { label: string; value: string }[];
   tags: string[];
-  images?: string[];
+  images: string[];
 }
 
 export const robots: Robot[] = [
@@ -14,7 +14,7 @@ export const robots: Robot[] = [
     name: "Hero",
     nameCn: "英雄机器人",
     description:
-      "3v3 赛场上的火力核心。42mm 大弹丸发射器 + 双轴云台精准打击，在关键时刻扭转战局。",
+      "在 3v3 赛场上，英雄负责远距离打击。双轴云台稳定瞄准，42 毫米大弹丸是它的标志。",
     specs: [
       { label: "弹丸类型", value: "42mm 大弹丸" },
       { label: "云台响应", value: "1 kHz INS" },
@@ -36,7 +36,7 @@ export const robots: Robot[] = [
     name: "Infantry",
     nameCn: "步兵机器人",
     description:
-      "3v3 赛场上的核心输出。四全向轮底盘 + 双轴云台 + 摩擦轮发射，小陀螺模式下的机动与精准打击让对手无处可藏。",
+      "四个全向轮让步兵可以横移、急转。即使底盘在高速旋转，云台也要稳稳跟住目标。",
     specs: [
       { label: "最大平移速度", value: "~2.0 m/s" },
       { label: "云台响应", value: "1 kHz INS" },
@@ -58,7 +58,7 @@ export const robots: Robot[] = [
     name: "Sentry",
     nameCn: "哨兵机器人",
     description:
-      "3v3 赛场上的自动防线。自主巡逻、目标识别与策略决策协同工作，独立守护基地安全。",
+      "哨兵靠传感器观察赛场，自己规划路线、识别目标，在无人遥控时守住基地。",
     specs: [
       { label: "巡逻速度", value: "~2 m/s" },
       { label: "追踪精度", value: "±2°" },

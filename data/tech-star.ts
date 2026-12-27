@@ -10,12 +10,7 @@ export interface StarField {
   id: string;
   name: string;
   nameEn: string;
-  icon: string;
   description: string;
-  color: string;
-  glowColor: string;
-  borderColor: string;
-  bgColor: string;
   tree: TechNode[];
 }
 
@@ -24,13 +19,8 @@ export const starFields: StarField[] = [
     id: "electrical",
     name: "电控组",
     nameEn: "Electrical Control",
-    icon: "⚡",
     description:
       "机器人的神经与感知系统——嵌入式控制、电机驱动、通信、视觉自瞄与控制算法都归入电控方向。",
-    color: "text-yellow-400",
-    glowColor: "shadow-yellow-500/30",
-    borderColor: "border-yellow-500/40",
-    bgColor: "bg-yellow-500/5",
     tree: [
       {
         id: "electrical-language",
@@ -119,12 +109,7 @@ export const starFields: StarField[] = [
     id: "mechanical",
     name: "机械组",
     nameEn: "Mechanical",
-    icon: "🔧",
     description: "机器人的身体——结构设计、加工制造、装配调试与可靠性优化。",
-    color: "text-orange-400",
-    glowColor: "shadow-orange-500/30",
-    borderColor: "border-orange-500/40",
-    bgColor: "bg-orange-500/5",
     tree: [
       {
         id: "cad",
@@ -189,12 +174,7 @@ export interface TrainingTrack {
   id: "mechanical" | "electrical";
   name: string;
   nameEn: string;
-  icon: string;
   description: string;
-  color: string;
-  borderColor: string;
-  bgColor: string;
-  dotColor: string;
   stages: TrainingStage[];
 }
 
@@ -203,12 +183,7 @@ export const trainingTracks: TrainingTrack[] = [
     id: "mechanical",
     name: "机械组培养路线",
     nameEn: "Mechanical Path",
-    icon: "🔧",
     description: "从识图建模、加工装配到独立负责整车机构与赛场保障。",
-    color: "text-orange-400",
-    borderColor: "border-orange-500/40",
-    bgColor: "bg-orange-500/5",
-    dotColor: "bg-orange-400",
     stages: [
       {
         level: "Level 0",
@@ -264,12 +239,7 @@ export const trainingTracks: TrainingTrack[] = [
     id: "electrical",
     name: "电控组培养路线",
     nameEn: "Electrical Path",
-    icon: "⚡",
     description: "从嵌入式基础到运动控制、视觉自瞄与整车电控联调。",
-    color: "text-yellow-400",
-    borderColor: "border-yellow-500/40",
-    bgColor: "bg-yellow-500/5",
-    dotColor: "bg-yellow-400",
     stages: [
       {
         level: "Level 0",

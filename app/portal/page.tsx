@@ -22,12 +22,14 @@ const primaryModules = [
     icon: BookOpen,
   },
   {
+    adminOnly: true,
     title: "报名记录",
     desc: "查看招新报名名单，按姓名、组别、电话快速搜索。",
     href: "/portal/admin/recruit",
     icon: ClipboardList,
   },
   {
+    adminOnly: true,
     title: "留言管理",
     desc: "查看留言墙内容，处理待审核或不合适的留言。",
     href: "/portal/admin/wall",
@@ -113,6 +115,7 @@ export default async function PortalPage() {
         </div>
         <div className="grid gap-4 md:grid-cols-3">
         {primaryModules
+          .filter(item => !item.adminOnly || user.role === "admin")
           .map((item) => {
             const Icon = item.icon;
             return (

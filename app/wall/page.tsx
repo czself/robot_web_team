@@ -1,41 +1,22 @@
 import Wall from "@/components/Wall";
+import styles from "./wall.module.css";
 
 export const metadata = {
   title: "留言墙",
-  description:
-    "YZ Control 留言墙 — 给战队留言、点赞、回复，与我们一起书写传奇。",
+  description: "给豫章师范学院 YZ Control 战队留言，点赞和回复赛场伙伴。",
 };
-
-export const dynamic = "force-dynamic";
 
 export default function WallPage() {
   return (
-    <main className="relative min-h-screen pt-32 pb-20 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-20" />
-        <div className="absolute top-1/4 -left-40 w-96 h-96 rounded-full bg-rm-red/10 blur-[140px] pointer-events-none" aria-hidden />
-        <div className="absolute bottom-1/4 -right-40 w-96 h-96 rounded-full bg-rm-blue/10 blur-[140px] pointer-events-none" aria-hidden />
-
-        <div className="relative">
-          <div className="text-center mb-12 animate-fade-in">
-            <p className="text-sm tracking-[0.3em] uppercase mb-4">
-              <span className="text-rm-red">Message</span>{" "}
-              <span className="text-rm-blue">Wall</span>
-            </p>
-            <h1 className="text-4xl md:text-6xl font-black bg-gradient-to-r from-rm-red via-white to-rm-blue bg-clip-text text-transparent">
-              留言墙
-            </h1>
-            <p className="mt-5 text-rm-gray text-sm max-w-xl mx-auto">
-              每一条留言都是赛场上并肩的回响 · 点赞最高的评论将顶上来
-            </p>
-            <div className="mt-6 flex items-center justify-center gap-3 text-rm-gray/60 text-xs font-mono tracking-widest">
-              <span className="h-px w-12 bg-gradient-to-r from-transparent via-rm-red/50 to-transparent" />
-              <span className="animate-tick">OPEN TO ALL</span>
-              <span className="h-px w-12 bg-gradient-to-r from-transparent via-rm-blue/50 to-transparent" />
-            </div>
-          </div>
-
-          <Wall />
-        </div>
-      </main>
+    <main className="site-main">
+      <div className={`site-width site-section ${styles.layout}`}>
+        <header>
+          <p className="site-kicker">Message wall</p>
+          <h1 className="site-title">留言墙</h1>
+          <p className="site-copy">聊聊你在赛场上看到的机器人，或给队员留一句加油。留言和回复在审核后公开。</p>
+        </header>
+        <Wall />
+      </div>
+    </main>
   );
 }

@@ -343,18 +343,13 @@ export const rmul2026Teams: RmulTeam[] = [
 ];
 
 export const regions = [
-  { name: "华北站", date: "4.2-4.5", color: "#D90429" },
-  { name: "四川站", date: "4.2-4.5", color: "#FF6B00" },
-  { name: "上海站", date: "4.2-4.5", color: "#00C8FF" },
-  { name: "江苏站", date: "3.26-3.29", color: "#00E676" },
-  { name: "东北站", date: "3.26-3.29", color: "#448AFF" },
-  { name: "重庆站", date: "3.26-3.29", color: "#FFD600" },
-  { name: "山东站", date: "3.19-3.22", color: "#FF4081" },
-  { name: "华南站", date: "3.19-3.22", color: "#64FFDA" },
-  { name: "安徽站", date: "3.19-3.22", color: "#B388FF" },
+  { name: "华北站", date: "4.2-4.5" },
+  { name: "四川站", date: "4.2-4.5" },
+  { name: "上海站", date: "4.2-4.5" },
+  { name: "江苏站", date: "3.26-3.29" },
+  { name: "东北站", date: "3.26-3.29" },
+  { name: "重庆站", date: "3.26-3.29" },
+  { name: "山东站", date: "3.19-3.22" },
+  { name: "华南站", date: "3.19-3.22" },
+  { name: "安徽站", date: "3.19-3.22" },
 ];
-
-export function getRegionColor(region: string): string {
-  const r = regions.find((r) => r.name === region);
-  return r?.color ?? "#FFFFFF";
-}
