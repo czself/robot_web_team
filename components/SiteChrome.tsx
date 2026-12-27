@@ -4,5 +4,6 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 export default function SiteChrome({ children }: { children: ReactNode }) {
-  return usePathname() === "/key" ? null : children;
+  const pathname = usePathname();
+  return pathname === "/key" || pathname.startsWith("/card/") ? null : children;
 }

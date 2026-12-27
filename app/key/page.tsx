@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUp, ArrowUpRight, Nfc } from "lucide-react";
 import Keychain from "./Keychain";
-import Share from "./Share";
+import ShareLink from "@/components/ShareLink";
 import Lineup from "./Lineup";
 import letters from "./letters.json";
 import styles from "./key.module.css";
@@ -45,7 +45,7 @@ export default function KeyPage() {
             </div>
             <nav aria-label="战队链接">
               <Link href="/" prefetch={false}>战队官网 <ArrowUpRight size={16} /></Link>
-              <Share />
+              <ShareLink className={styles.share} href="/key" title={title} label="分享钥匙扣专页" iconOnly />
             </nav>
           </header>
           <div className={styles.hero}>
