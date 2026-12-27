@@ -10,6 +10,7 @@ import localFont from "next/font/local";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
+import SiteChrome from "@/components/SiteChrome";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -68,9 +69,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <body className="min-h-full flex flex-col bg-[#0A0A0A] text-white">
         <MotionProvider>
-          <Navbar />
+          <SiteChrome><Navbar /></SiteChrome>
           <div className="flex-1">{children}</div>
-          <Footer />
+          <SiteChrome><Footer /></SiteChrome>
         </MotionProvider>
       </body>
     </html>

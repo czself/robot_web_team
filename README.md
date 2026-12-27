@@ -55,6 +55,12 @@ SMTP_TO=
 
 本地可将所需变量填入 `.env.local`。部署后可通过 [`/api/health`](app/api/health/route.ts) 检查 KV 与邮件通知配置状态。生产环境缺少 KV 时，依赖数据的接口会返回 `503`。
 
+## 队徽钥匙扣
+
+给纪念钥匙扣写入一条 URL / URI 记录 `https://yz-control.top/key`。这是独立的公开展示页，支持拖动旋转、翻面和切换机器人视角，访客无需登录，也不会产生考勤记录。打卡牌使用下方的独立链接。
+
+[钥匙扣模型](app/key/model.ts)使用 REV 02 队徽板的轮廓、丝印与天线坐标，橙色沿线亮光是网页动画。更新模型时，同步更新 `public/key/front.webp` 和 `back.webp` 两张正反面预览，以便不支持 WebGL 的浏览器也能翻面。
+
 ## NFC 打卡
 
 在服务端配置 `NFC_CHECKIN_CODE`，使用随机的字母数字串，更新后重新部署。用 NFC Tools 给共用的 NTAG213 写一条 URL / URI 记录，格式为 `https://yz-control.top/nfc#<识别码>`，将尖括号和其中的文字替换为实际值。切勿将实际值提交到仓库。更换识别码后需要重写打卡牌。
