@@ -30,6 +30,7 @@ export default function AdminUserCreator({
     name: "",
     password: "",
     group: DEFAULT_TEAM_GROUP,
+    role: "member" as UserRole,
   });
   const [loading, setLoading] = useState(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
@@ -121,7 +122,7 @@ export default function AdminUserCreator({
       const res = await fetch("/api/portal/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, role: "admin" }),
+        body: JSON.stringify(form),
       });
       const json = await res.json().catch(() => null);
       if (!res.ok || !json?.ok) throw new Error(json?.error || "创建失败");
@@ -131,6 +132,7 @@ export default function AdminUserCreator({
         name: "",
         password: "",
         group: DEFAULT_TEAM_GROUP,
+        role: "member",
       });
     } catch (e) {
       setError((e as Error).message);
@@ -207,6 +209,7 @@ export default function AdminUserCreator({
           />
           <div>
             <select
+              aria-label="新账号组别"
               value={form.group}
               onChange={(e) => update("group", e.target.value as (typeof groups)[number])}
               className="h-10 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white outline-none focus:border-rm-blue/50"
@@ -216,6 +219,15 @@ export default function AdminUserCreator({
               ))}
             </select>
           </div>
+          <select
+            aria-label="新账号权限"
+            value={form.role}
+            onChange={(e) => update("role", e.target.value as UserRole)}
+            className="h-10 w-full rounded-lg border border-white/10 bg-rm-dark/70 px-3 text-sm text-white"
+          >
+            <option value="member">队员 · 个人打卡和资料库</option>
+            <option value="admin">管理员 · 可管理账号和查看全队记录</option>
+          </select>
         </div>
 
         {error && (

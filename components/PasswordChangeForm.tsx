@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { KeyRound, RefreshCw } from "lucide-react";
 import { MIN_PASSWORD_LENGTH, validatePassword } from "@/lib/security";
 
-export default function PasswordChangeForm() {
+export default function PasswordChangeForm({ onPasswordChanged }: {
+  onPasswordChanged?: () => void;
+}) {
   const router = useRouter();
   const [currentPassword, setCurrentPassword] = useState("");
   const [nextPassword, setNextPassword] = useState("");
@@ -43,6 +45,10 @@ export default function PasswordChangeForm() {
       setConfirmPassword("");
       setMessage("密码已修改，请使用新密码重新登录。");
       window.setTimeout(() => {
+        if (onPasswordChanged) {
+          onPasswordChanged();
+          return;
+        }
         router.replace("/login");
         router.refresh();
       }, 800);
@@ -61,12 +67,16 @@ export default function PasswordChangeForm() {
         </div>
         <div>
           <h3 className="font-black text-white">修改密码</h3>
-          <p className="text-xs text-rm-gray">修改后当前登录会话会退出</p>
+          <p className="text-xs text-rm-gray">
+            {onPasswordChanged
+              ? "首次登录请修改初始密码，再用新密码登录即可完成打卡。"
+              : "修改后当前登录会话会退出"}
+          </p>
         </div>
       </div>
 
       <form
-        className="grid gap-3 md:grid-cols-[1fr_1fr_1fr_auto]"
+        className={onPasswordChanged ? "grid gap-3" : "grid gap-3 md:grid-cols-[1fr_1fr_1fr_auto]"}
         onSubmit={(event) => {
           event.preventDefault();
           void submit();

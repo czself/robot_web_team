@@ -1,12 +1,14 @@
 import Link from "next/link";
 import {
   BookOpen,
+  Clock3,
   ClipboardList,
   KeyRound,
   MessageSquare,
   ShieldCheck,
 } from "lucide-react";
 import PasswordChangeForm from "@/components/PasswordChangeForm";
+import { beijingTime, getAttendance } from "@/lib/attendance";
 import { requireUser } from "@/lib/session";
 import { listResources } from "@/lib/resources";
 
@@ -55,7 +57,7 @@ export default async function PortalPage() {
     );
   }
 
-  const resources = await listResources();
+  const [resources, attendance] = await Promise.all([listResources(), getAttendance(user.id)]);
   const categoryCount = new Set(resources.map((r) => r.category)).size;
   const levelCount = new Set(resources.map((r) => r.level)).size;
 
@@ -70,8 +72,11 @@ export default async function PortalPage() {
             <h2 className="text-3xl font-black leading-tight text-white md:text-5xl">
               队员工作台
             </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-rm-gray">
-              这里放队员每天真正会用的入口：资料、报名记录、留言管理。账号和资料维护放在后台管理里，不再混在总览里。
+            <p className="mt-4 flex items-center gap-2 text-sm text-white/80">
+              <Clock3 className="size-4 shrink-0 text-rm-blue" />
+              {attendance
+                ? `今日已打卡 · ${beijingTime(attendance.at)}（北京时间）`
+                : "今日还未打卡，手机靠近战队 NFC 打卡牌即可打卡。"}
             </p>
           </div>
           {user.role === "admin" && (

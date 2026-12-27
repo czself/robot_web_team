@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, ClipboardList, MessageSquare, Users } from "lucide-react";
+import { BookOpen, CalendarCheck, ClipboardList, MessageSquare, Users } from "lucide-react";
 import AdminResourceCreator from "@/components/AdminResourceCreator";
 import AdminResourceManager from "@/components/AdminResourceManager";
 import AdminUserCreator from "@/components/AdminUserCreator";
@@ -27,12 +27,21 @@ export default async function PortalAdminPage() {
           </p>
           <h2 className="text-3xl font-black text-white md:text-5xl">队内后台</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-rm-gray">
-            管理入口按用途拆开：账号、资料、报名、留言。先选要处理的事情，再进入对应区域。
+            管理队员账号和资料，查看打卡、报名和留言记录。
           </p>
         </div>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-4">
+      <div className="grid gap-3 md:grid-cols-3 lg:grid-cols-5">
+        <Link
+          href="/portal/admin/attendance"
+          prefetch={false}
+          className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-4 text-emerald-400 transition-colors hover:bg-emerald-400/15"
+        >
+          <CalendarCheck className="mb-3 h-5 w-5" />
+          <div className="font-black">打卡记录</div>
+          <div className="mt-1 text-xs text-emerald-300">按日期查全队首次打卡时间</div>
+        </Link>
         <a
           href="#accounts"
           className="rounded-lg border border-rm-blue/30 bg-rm-blue/10 p-4 text-rm-blue transition-colors hover:bg-rm-blue/15"

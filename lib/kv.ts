@@ -10,6 +10,9 @@ interface KvSetOptions {
 export interface KvClient {
   get<T = unknown>(key: string): Promise<T | null>;
   set<T>(key: string, value: T, options?: KvSetOptions): Promise<"OK" | null>;
+  hsetnx<T>(key: string, field: string, value: T): Promise<0 | 1>;
+  hget<T>(key: string, field: string): Promise<T | null>;
+  hgetall<T>(key: string): Promise<Record<string, T> | null>;
   del(...keys: string[]): Promise<number>;
   mget<T = unknown>(...keys: string[]): Promise<Array<T | null>>;
   lrange<T = string>(key: string, start: number, stop: number): Promise<T[]>;
@@ -73,6 +76,21 @@ const memoryKv: KvClient = {
       expiresAt: options?.ex ? Date.now() + options.ex * 1000 : undefined,
     });
     return "OK";
+  },
+  async hsetnx<T>(key: string, field: string, value: T) {
+    const hash = (readEntry(key)?.value as Map<string, T> | undefined) ?? new Map<string, T>();
+    if (hash.has(field)) return 0;
+    hash.set(field, clone(value));
+    memory.set(key, { value: hash });
+    return 1;
+  },
+  async hget<T>(key: string, field: string) {
+    const hash = readEntry(key)?.value as Map<string, T> | undefined;
+    return clone(hash?.get(field) ?? null);
+  },
+  async hgetall<T>(key: string) {
+    const hash = readEntry(key)?.value as Map<string, T> | undefined;
+    return hash ? clone(Object.fromEntries(hash)) : null;
   },
   async del(...keys: string[]) {
     let deleted = 0;
@@ -186,6 +204,9 @@ function unavailable(): never {
 const unavailableKv: KvClient = {
   get: async () => unavailable(),
   set: async () => unavailable(),
+  hsetnx: async () => unavailable(),
+  hget: async () => unavailable(),
+  hgetall: async () => unavailable(),
   del: async () => unavailable(),
   mget: async () => unavailable(),
   lrange: async () => unavailable(),

@@ -5,7 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Badge, Lock, LogIn } from "lucide-react";
 import { safeInternalPath } from "@/lib/security";
 
-export default function LoginForm() {
+export default function LoginForm({ onCheckInLogin }: {
+  onCheckInLogin?: (mustChangePassword: boolean) => void;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [username, setUsername] = useState("");
@@ -26,6 +28,10 @@ export default function LoginForm() {
       });
       const json = await res.json().catch(() => null);
       if (!res.ok || !json?.ok) throw new Error(json?.error || "登录失败");
+      if (onCheckInLogin) {
+        onCheckInLogin(Boolean(json.data?.mustChangePassword));
+        return;
+      }
       router.replace(
         json.data?.mustChangePassword
           ? "/portal?password=required"
@@ -50,7 +56,9 @@ export default function LoginForm() {
         </p>
         <h2 className="text-3xl font-black text-white">队员登录</h2>
         <p className="mt-3 text-sm leading-7 text-rm-gray">
-          游客可以继续浏览公开官网。队员从这里登录后可查看队内资料和后台记录。
+          {onCheckInLogin
+            ? "请用自己的队员账号登录。登录后自动打卡，无需再碰一次。"
+            : "游客可以继续浏览公开官网。队员从这里登录后可查看队内资料和后台记录。"}
         </p>
 
         <div className="mt-7 space-y-4">
@@ -102,7 +110,7 @@ export default function LoginForm() {
           className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-rm-red px-5 text-sm font-bold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <LogIn className="h-4 w-4" />
-          {loading ? "登录中..." : "进入队员空间"}
+          {loading ? "登录中..." : onCheckInLogin ? "登录并打卡" : "进入队员空间"}
         </button>
       </form>
     </div>
