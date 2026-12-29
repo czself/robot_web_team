@@ -1,12 +1,12 @@
 .hero {
   overflow: clip; isolation: isolate; position: relative;
-  background: radial-gradient(ellipse at 78% 41%, #38255f 0, #181129 38%, transparent 69%),
-    linear-gradient(143deg,#251b3d,var(--ink) 42%);
+  background: radial-gradient(ellipse at 78% 41%, #3c2669 0, #19112c 40%, transparent 70%),
+    linear-gradient(143deg, #271c42, var(--ink) 44%);
   border-bottom: 1px solid var(--divider);
 }
 .hero::before {
   position: absolute; inset: 0; z-index: -1; content: "";
-  background: radial-gradient(#ffffff20 .82px, transparent 1px) center / 14px 14px;
+  background: radial-gradient(#ffffff24 .82px, transparent 1px) center / 14px 14px;
   mask-image: linear-gradient(105deg, #0004, transparent 38%, black);
 }
 .layout {
@@ -16,9 +16,9 @@
 .title { grid-column: 1; grid-row: 2; z-index: 1; }
 .title p:first-child span { color: #a496bc; }
 .title h1 { margin: 28px 0; }
-.title h1 svg:first-of-type { width: 41%; aspect-ratio: 2.36; }
+.title h1 svg:first-of-type { width: 41%; aspect-ratio: 2.36; filter: drop-shadow(0 6px 24px rgba(196, 166, 255, 0.25)); }
 .title h1 svg:last-of-type { width: 100%; aspect-ratio: 6.6; margin-top: 10px; }
-.school { font-size: clamp(19px, 1.85vw, 27px); font-weight: 600; letter-spacing: .12em; }
+.school { font-size: clamp(19px, 1.85vw, 27px); font-weight: 600; letter-spacing: .12em; color: #f2ecff; }
 .title, .actions { transform: translateY(-38px); }
 .actions { grid-row: 3; grid-column: 1; display: flex; align-self: start; gap: 14px; margin-top: 40px; }
 .actions > a { min-width: min(13vw, 175px); justify-content: space-between; }
@@ -56,31 +56,58 @@
 .visual img {
   position: absolute; width: 95%; height: 104%; left: 3%; top: 2%; z-index: 2;
   object-fit: contain;
-  filter: drop-shadow(0 12px 8px #000a);
-  animation: enter .43s ease-out;
+  filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.72));
+  animation: enter .42s cubic-bezier(.22, 1, .36, 1);
 }
 .visual:not([data-model="hero"]) img { height: 84%; top: 8%; }
-@keyframes enter { from { transform: translateX(5%); opacity: .5; } }
+@keyframes enter { from { transform: translateX(4%) scale(.985); opacity: .45; } }
+
 .picker {
-  position: absolute; z-index: 2; bottom: 6%; right: 1%; display: flex; gap: 10px; align-items: center;
-  width: min(48%,520px);
+  position: absolute; z-index: 2; bottom: 5.5%; right: 0;
+  display: flex; gap: 14px; align-items: center;
+  width: min(50%, 550px);
+  padding: 8px 10px 8px 18px;
+  border-radius: 999px;
+  background: rgba(19, 14, 35, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(215, 196, 255, 0.2);
+  box-shadow: 0 14px 36px rgba(6, 4, 15, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .caption, .caption a { display: flex; align-items: center; gap: 12px; }
-.caption { margin-right: auto; }
-.caption span, .caption em { font: 600 13px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
-.caption span { color: var(--highlight); border-right: 1px solid var(--divider); padding-right: 16px; }
+.caption { margin-right: auto; min-width: 0; }
+.caption span, .caption em { font: 600 12.5px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+.caption span { color: var(--highlight); border-right: 1px solid var(--divider); padding-right: 14px; white-space: nowrap; }
 .caption em { font-style: normal; color: #cbc2df; }
-.caption a { min-height: 44px; font-size: 17px; font-weight: 650; }
-.caption a svg { color: var(--brand); }
-.picker button {
-  display: grid; place-items: center; border: 1px solid #ffffff52;
-  height: 46px; width: 46px; border-radius: 50%; background: #130e23aa;
+.caption a { min-height: 40px; font-size: 16px; font-weight: 650; white-space: nowrap; transition: color .18s ease; }
+.caption a svg { color: var(--brand); transition: transform .18s ease; }
+.caption a:hover { color: var(--brand); }
+.caption a:hover svg { transform: translate(2px, -2px); }
+
+.dots { display: flex; align-items: center; gap: 6px; }
+.dots button {
+  width: 7px; height: 7px; border-radius: 99px; padding: 0;
+  background: rgba(215, 196, 255, 0.28);
+  transition: width .22s ease, background .22s ease;
+}
+.dots button[aria-selected="true"] {
+  width: 22px; background: var(--highlight);
+  box-shadow: 0 0 10px rgba(255, 228, 84, 0.45);
+}
+.dots button:hover:not([aria-selected="true"]) { background: rgba(196, 166, 255, 0.65); }
+
+.navButtons { display: flex; gap: 8px; }
+.navButtons button {
+  display: grid; place-items: center; border: 1px solid rgba(215, 196, 255, 0.28);
+  height: 40px; width: 40px; border-radius: 50%; background: rgba(27, 21, 47, 0.85);
+  color: #f3ecff; transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
 }
 @media (hover:hover) {
-  .picker button:hover { color: var(--ink); background: var(--brand); border-color: transparent; }
+  .navButtons button:hover {
+    color: var(--ink); background: var(--brand); border-color: transparent; transform: scale(1.04);
+  }
 }
-.caption a:hover { color: var(--brand); }
-@media (max-width: 1040px) {
+
+@media (max-width: 1120px) {
   .caption em { display: none; }
   .title p:first-child { font-size: 11px; gap: 8px; }
   .actions > a { padding-inline: 16px; }
@@ -102,13 +129,14 @@
   .school { font-size: clamp(16px,4vw,21px); }
   .visual { min-width: 0; width: min(109%,51svh,620px); }
   .visual img { height: 110%; width: 100%; left: 0; top: 0; }
-  .picker, .actions { position: static; width: min(100%,500px); }
-  .picker { gap: 8px; padding: 10px 0; border-block: 1px solid var(--divider); }
-  .picker button { width: 42px; height: 42px; }
+  .picker, .actions { position: static; width: min(100%, 500px); }
+  .picker { gap: 8px; padding: 8px 10px 8px 14px; border-radius: 16px; }
+  .dots { display: none; }
+  .navButtons button { width: 38px; height: 38px; }
   .caption, .caption a { gap: 8px; }
   .caption a { font-size: 15px; }
-  .caption span { font-size: 12px; padding-right: 9px; }
-  .actions { order: 4; margin: 22px auto 0; gap: 12px; }
+  .caption span { font-size: 11.5px; padding-right: 9px; }
+  .actions { order: 4; margin: 20px auto 0; gap: 12px; }
   .actions a { flex: 1; }
 }
 @media (max-width: 370px) {
@@ -119,6 +147,6 @@
   .layout { padding-block: 20px; }
   .title h1 { margin: 12px 0 10px; }
   .visual { width: min(105%,44svh); }
-  .picker { padding-block: 7px; }
+  .picker { padding-block: 6px; }
   .actions { margin-top: 14px; }
 }

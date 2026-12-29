@@ -106,20 +106,40 @@ export default function Wall() {
 
   function message(item: Message) {
     const voted = liked.has(item.id);
+    const initial = (item.nickname || "访").trim().slice(0, 1).toUpperCase();
     return (
-      <article key={item.id}>
-        <div className={styles.byline}><strong>{item.nickname}</strong><time>{date.format(item.createdAt)}</time></div>
+      <article key={item.id} className={styles.card}>
+        <div className={styles.byline}>
+          <div className={styles.author}>
+            <span className={styles.avatar} aria-hidden="true">{initial}</span>
+            <strong>{item.nickname}</strong>
+          </div>
+          <time>{date.format(item.createdAt)}</time>
+        </div>
         <p>{item.content}</p>
-        <div className={styles.tools}>
-          <button disabled={voted} aria-pressed={voted} aria-label={voted ? "已点赞" : "点赞"} onClick={() => like(item.id)}>
-            <Heart size={16} fill={voted ? "currentColor" : "none"} /> {item.likes}
+        <div className={styles.actions}>
+          <button
+            type="button"
+            disabled={voted}
+            aria-pressed={voted}
+            aria-label={voted ? "已点赞" : "点赞"}
+            onClick={() => like(item.id)}
+          >
+            <Heart size={15} fill={voted ? "currentColor" : "none"} /> {item.likes}
           </button>
-          {!item.parentId && <button onClick={() => {
-            setReply(item);
-            setNotice("");
-            editor.current?.focus();
-            editor.current?.scrollIntoView({ block: "center" });
-          }}><MessageCircle size={16} /> 回复</button>}
+          {!item.parentId && (
+            <button
+              type="button"
+              onClick={() => {
+                setReply(item);
+                setNotice("");
+                editor.current?.focus();
+                editor.current?.scrollIntoView({ block: "center" });
+              }}
+            >
+              <MessageCircle size={15} /> 回复
+            </button>
+          )}
         </div>
         {item.replies?.map(message)}
       </article>
@@ -129,13 +149,30 @@ export default function Wall() {
   return (
     <div className={styles.wall}>
       <form onSubmit={submit}>
-        <input id="wall-nickname" aria-label="昵称（可选）" autoComplete="nickname" value={nickname}
-          placeholder="昵称（可选）" maxLength={24} onChange={e => setNickname(e.target.value)} />
-        {reply && <button className={styles.reply} type="button" aria-label="取消回复" onClick={() => setReply(null)}>
-          回复 @{reply.nickname} <X size={16} />
-        </button>}
-        <textarea id="wall-content" aria-label="留言内容" ref={editor} rows={3} maxLength={200}
-          placeholder={reply ? "写下回复…" : "想对战队说点什么？"} value={content} onChange={e => setContent(e.target.value)} />
+        <input
+          id="wall-nickname"
+          aria-label="昵称（可选）"
+          autoComplete="nickname"
+          value={nickname}
+          placeholder="昵称（可选，默认显示匿名访客）"
+          maxLength={24}
+          onChange={e => setNickname(e.target.value)}
+        />
+        {reply && (
+          <button className={styles.reply} type="button" aria-label="取消回复" onClick={() => setReply(null)}>
+            回复 @{reply.nickname} <X size={15} />
+          </button>
+        )}
+        <textarea
+          id="wall-content"
+          aria-label="留言内容"
+          ref={editor}
+          rows={3}
+          maxLength={200}
+          placeholder={reply ? "写下回复…" : "想对战队说点什么？"}
+          value={content}
+          onChange={e => setContent(e.target.value)}
+        />
         <div className={styles.byline}>
           <span>{content.length} / 200</span>
           <button type="submit" className="site-action" disabled={!content.trim() || submitting}>
@@ -143,26 +180,49 @@ export default function Wall() {
           </button>
         </div>
       </form>
-      {notice && <p role="status">{notice}</p>}
-      {error && <p role="alert">{error}</p>}
-      <div className={styles.tools} id="messages">
-        <button onClick={() => load("hot", 0)} aria-pressed={query.sort === "hot"}>热门</button>
-        <button onClick={() => load("new", 0)} aria-pressed={query.sort === "new"}>最新</button>
-        <span>{total} 条留言</span>
-        <button onClick={() => load()} aria-label="刷新"><RotateCw size={17} /></button>
+      {notice && <p role="status" className={styles.notice}>{notice}</p>}
+      {error && <p role="alert" className={styles.errorBox}>{error}</p>}
+      <div className={styles.toolbar} id="messages">
+        <div className={styles.sortTabs} role="group" aria-label="排序方式">
+          <button type="button" onClick={() => load("hot", 0)} aria-pressed={query.sort === "hot"}>热门</button>
+          <button type="button" onClick={() => load("new", 0)} aria-pressed={query.sort === "new"}>最新</button>
+        </div>
+        <span className={styles.countMeta}>{total} 条留言</span>
+        <button type="button" className={styles.refreshBtn} onClick={() => load()} aria-label="刷新">
+          <RotateCw size={16} />
+        </button>
       </div>
-      {loading ? <p>正在加载…</p> : loadError ? (
-        <button className="site-link" onClick={() => load()}>加载失败，点击重试</button>
-      ) : !messages.length ? <p>还没有留言，来写第一条吧。</p> : messages.map(message)}
-      {pages > 1 && <nav className={styles.tools} aria-label="留言分页">
-        {Array.from({ length: pages }, (_, page) => (
-          <button key={page} aria-label={`第 ${page + 1} 页`} aria-current={page === query.page ? "page" : undefined}
-            onClick={() => {
-              load(query.sort, page);
-              document.getElementById("messages")?.scrollIntoView();
-            }}>{page + 1}</button>
-        ))}
-      </nav>}
+      {loading ? (
+        <div aria-label="正在加载留言">
+          <div className={styles.skeleton} />
+          <div className={styles.skeleton} />
+        </div>
+      ) : loadError ? (
+        <div className={styles.emptyState}>
+          <p>暂时无法加载留言列表</p>
+          <button type="button" className="site-link mx-auto mt-2" onClick={() => load()}>点击重试</button>
+        </div>
+      ) : !messages.length ? (
+        <div className={styles.emptyState}>还没有留言，来写第一条吧。</div>
+      ) : messages.map(message)}
+      {pages > 1 && (
+        <nav className={styles.pager} aria-label="留言分页">
+          {Array.from({ length: pages }, (_, page) => (
+            <button
+              type="button"
+              key={page}
+              aria-label={`第 ${page + 1} 页`}
+              aria-current={page === query.page ? "page" : undefined}
+              onClick={() => {
+                load(query.sort, page);
+                document.getElementById("messages")?.scrollIntoView();
+              }}
+            >
+              {page + 1}
+            </button>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }

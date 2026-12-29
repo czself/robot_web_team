@@ -12,12 +12,21 @@ export default function Hero() {
   const [index, setIndex] = useState(0);
   const startX = useRef<number | null>(null);
   const robot = robots[index];
+
   function step(direction: number) {
     setIndex((i) => (i + robots.length + direction) % robots.length);
   }
 
   return (
-    <section className={styles.hero} id="robots" aria-label="YZ CONTROL 战队和机器人">
+    <section
+      className={styles.hero}
+      id="robots"
+      aria-label="YZ CONTROL 战队和机器人"
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft") step(-1);
+        if (e.key === "ArrowRight") step(1);
+      }}
+    >
       <div className={`site-width ${styles.layout}`}>
         <div className={styles.title}>
           <p className="site-kicker">RoboMaster Team <span> / </span> Est. 2025</p>
@@ -32,7 +41,9 @@ export default function Hero() {
           </h1>
           <p className={styles.school}>豫章师范学院机甲大师战队</p>
         </div>
-        <div className={styles.visual} data-model={robot.id}
+        <div
+          className={styles.visual}
+          data-model={robot.id}
           onPointerDown={(e) => {
             if (e.isPrimary && e.button === 0) {
               startX.current = e.clientX;
@@ -45,7 +56,8 @@ export default function Hero() {
             const dx = e.clientX - startX.current;
             if (Math.abs(dx) > 36) step(dx < 0 ? 1 : -1);
             startX.current = null;
-          }}>
+          }}
+        >
           <div className={styles.light} aria-hidden />
           <svg className={styles.streaks} viewBox="0 0 700 600" aria-hidden>
             <defs>
@@ -62,9 +74,15 @@ export default function Hero() {
           </svg>
           <div className={styles.floor} aria-hidden />
           <Image
-            key={robot.id} src={robot.images[0]} alt={`YZ Control 2026 赛季${robot.nameCn}实拍`}
-            width={1000} height={1000} sizes="(max-width: 800px) 96vw, (max-width: 1500px) 51vw, 760px"
-            loading="eager" fetchPriority="high" draggable={false}
+            key={robot.id}
+            src={robot.images[0]}
+            alt={`YZ Control 2026 赛季${robot.nameCn}实拍`}
+            width={1000}
+            height={1000}
+            sizes="(max-width: 800px) 96vw, (max-width: 1500px) 51vw, 760px"
+            loading="eager"
+            fetchPriority="high"
+            draggable={false}
           />
         </div>
         <div className={styles.actions}>
@@ -78,8 +96,22 @@ export default function Hero() {
               {robot.nameCn} <em>{robot.name}</em> <ArrowUpRight size={16} />
             </Link>
           </div>
-          <button type="button" aria-label="上一台机器人" onClick={() => step(-1)}><ChevronLeft size={20} /></button>
-          <button type="button" aria-label="下一台机器人" onClick={() => step(1)}><ChevronRight size={20} /></button>
+          <div className={styles.dots} role="tablist" aria-label="切换展示机型">
+            {robots.map((item, i) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={i === index}
+                aria-label={`查看${item.nameCn}`}
+                onClick={() => setIndex(i)}
+              />
+            ))}
+          </div>
+          <div className={styles.navButtons}>
+            <button type="button" aria-label="上一台机器人" onClick={() => step(-1)}><ChevronLeft size={19} /></button>
+            <button type="button" aria-label="下一台机器人" onClick={() => step(1)}><ChevronRight size={19} /></button>
+          </div>
         </div>
       </div>
     </section>

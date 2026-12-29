@@ -1,20 +1,79 @@
-.intro { display: grid; grid-template-columns: 43% 51%; align-items: center; gap: 6%; }
-.intro h1 { font-size: clamp(34px,3.35vw,53px); }
-.intro img { border-radius: 5px; }
-.intro dl { margin-top: 28px; }
-.intro dl div { display: flex; gap: 14px; align-items: baseline; padding-block: 15px; border-top: 1px solid var(--divider); }
-.intro dt { font: bold 15px var(--mono); color: var(--brand); flex-shrink: 0; }
-.intro dd { font-size: 14px; line-height: 1.7; }
-.directory { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; border-top: 1px solid var(--divider); }
-.directory a { text-align: center; font-size: 16px; font-weight: 600; padding-block: 22px; }
-.steps { padding: 0 0 64px; }
-.steps h2 { padding-top: 30px; border-top: 1px solid var(--divider); font-size: 24px; font-weight: 700; }
-.steps ol { margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
-.steps li { flex: 1; min-width: 105px; }
-.steps a { display: flex; align-items: center; justify-content: center; gap: 8px; padding-block: 16px; background: var(--surface); }
-.steps svg, .steps a:hover, .directory a:hover { color: var(--brand); }
-.awards { background: var(--surface); }
-@media(max-width:850px){
-  .intro { grid-template-columns: 1fr; gap: 20px; padding-bottom: 28px; }
-  .directory a { font-size: 14px; }
+.intro { display: grid; grid-template-columns: 44% 50%; align-items: center; gap: 6%; }
+.intro h1 { font-size: clamp(34px, 3.35vw, 52px); }
+.heroPhoto { aspect-ratio: 1.5; }
+.timeline { margin-top: 28px; display: grid; gap: 10px; }
+.timeline div {
+  display: flex; gap: 14px; align-items: baseline;
+  padding: 13px 16px; border-radius: 12px;
+  background: rgba(27, 21, 47, 0.58);
+  border: 1px solid var(--border-subtle);
+}
+.timeline dt {
+  font: 700 13px var(--mono); color: var(--highlight);
+  padding: 3px 9px; border-radius: 999px;
+  background: rgba(255, 228, 84, 0.1);
+  border: 1px solid rgba(255, 228, 84, 0.25);
+  flex-shrink: 0;
+}
+.timeline dd { font-size: 14px; line-height: 1.7; color: #e2daf2; }
+
+.dirWrap {
+  position: sticky; top: var(--nav-height); z-index: 25;
+  background: rgba(16, 12, 29, 0.84);
+  backdrop-filter: blur(14px);
+  border-block: 1px solid var(--divider);
+}
+.directory {
+  display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px;
+  padding-block: 10px; scrollbar-width: none;
+}
+.directory::-webkit-scrollbar { display: none; }
+.directory a {
+  flex-shrink: 0; font-size: 14px; font-weight: 650; color: var(--muted-ink);
+  padding: 8px 16px; border-radius: 999px;
+  border: 1px solid transparent;
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+.directory a:hover {
+  color: #fff; background: rgba(196, 166, 255, 0.12);
+  border-color: rgba(196, 166, 255, 0.28);
+}
+
+.steps { padding: 0 0 72px; }
+.stepsHead { padding-top: 36px; border-top: 1px solid var(--divider); }
+.steps h2 { margin-top: 10px; font-size: clamp(24px, 2.3vw, 32px); font-weight: 800; color: #fff; }
+.steps ol {
+  margin-top: 22px; display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px;
+}
+.steps a {
+  display: flex; flex-direction: column; gap: 10px; position: relative;
+  padding: 16px 14px; border-radius: 12px;
+  background: rgba(27, 21, 47, 0.65);
+  border: 1px solid var(--border-subtle);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.steps a:hover {
+  transform: translateY(-2px); border-color: var(--border-strong);
+  background: rgba(39, 30, 65, 0.82);
+}
+.steps a span { font: 700 12px var(--mono); color: var(--brand); }
+.steps a strong { font-size: 16px; font-weight: 750; color: #fff; }
+.steps a svg {
+  position: absolute; top: 14px; right: 12px;
+  color: var(--muted-ink); transition: color .2s ease, transform .2s ease;
+}
+.steps a:hover svg { color: var(--highlight); transform: translate(2px, -2px); }
+
+.awards {
+  background: radial-gradient(ellipse at 82% 20%, rgba(137, 82, 232, 0.14), transparent 55%), var(--surface);
+  border-block: 1px solid var(--divider);
+}
+
+@media (max-width: 960px) {
+  .steps ol { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+}
+@media (max-width: 850px) {
+  .intro { grid-template-columns: 1fr; gap: 24px; padding-bottom: 32px; }
+  .directory a { font-size: 13.5px; padding: 7px 14px; }
 }

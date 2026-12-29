@@ -32,7 +32,7 @@ export default async function ModelPage(props: Props) {
   return (
     <main className="site-main">
       <div className={`site-width ${styles.page}`}>
-        <nav>
+        <nav className={styles.nav}>
           <Link className="site-link" href="/#season" prefetch={false}><ArrowLeft size={16} />赛季新车</Link>
           <Link className="site-link" href={`/robots/${other.id}`} prefetch={false}>{other.name}<ArrowRight size={16} /></Link>
         </nav>
@@ -40,9 +40,11 @@ export default async function ModelPage(props: Props) {
           <div>
             <p className="site-kicker">2027 / {model.english}</p>
             <h1 className="site-title">{model.name}</h1>
+            <p className={styles.focusBadge}>{model.focus}</p>
             <p className="site-copy">{model.intro}</p>
           </div>
           <figure>
+            <span className={styles.blueprintTag}>SCHEMATIC // 2027 R&amp;D</span>
             <Image src={`/images/robots/${model.id}.svg`} alt={model.focus} width={680} height={408} loading="eager" />
             <figcaption>研发方向示意 · {model.focus}</figcaption>
           </figure>
@@ -50,7 +52,8 @@ export default async function ModelPage(props: Props) {
         <section className={styles.systems} aria-label="研发方向">
           {model.systems.map(([name, text], i) => (
             <article key={name}>
-              <h2><span>0{i + 1}</span>{name}</h2>
+              <span className={styles.stepNum}>0{i + 1}</span>
+              <h2>{name}</h2>
               <p className="site-copy">{text}</p>
             </article>
           ))}

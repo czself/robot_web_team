@@ -23,10 +23,12 @@ export default function TrainingPath({ group }: { group: RecruitDirectionKey }) 
         </div>
         <ol className={styles.stages}>
           {track.stages.map((stage, i) => (
-            <li key={stage.level}>
-              <span>0{i + 1} / {stage.period}</span>
+            <li key={stage.level} className={styles.stageCard}>
+              <span className={styles.stageBadge}>0{i + 1} · {stage.period}</span>
               <h3>{stage.title}</h3>
-              <ul>{stage.items.map(item => <li key={item}>{item}</li>)}</ul>
+              <ul>
+                {stage.items.map(item => <li key={item}>{item}</li>)}
+              </ul>
             </li>
           ))}
         </ol>

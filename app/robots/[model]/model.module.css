@@ -1,19 +1,57 @@
-.page { padding-block: 24px 70px; }
-.page nav { display: flex; justify-content: space-between; }
-.machine, .systems { display: grid; align-items: center; grid-template-columns: 42% 54%; gap: 4%; padding-block: 40px; }
-.machine figure {
-  background: radial-gradient(ellipse at center, #9153ed4a, transparent 74%),
-    radial-gradient(#ffffff21 1px,transparent 1px) 0 0/18px 18px;
-  padding: 18px 8px;
+.page { padding-block: 28px 80px; }
+.nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 16px; border-bottom: 1px solid var(--divider);
 }
-.machine img { margin: auto; }
-.machine figcaption { text-align: center; color: var(--muted-ink); font-size: 14px; }
-.systems { grid-template-columns: repeat(3,1fr); align-items: start; padding-bottom: 26px; }
-.systems article { border-top: 1px solid var(--divider); padding-top: 22px; }
-.systems h2 { font-size: 22px; font-weight: bold; }
-.systems h2 span { font: 15px var(--mono); color: var(--brand); margin-right: 16px; }
-@media(max-width:800px){
-  .machine, .systems { grid-template-columns: 1fr; gap: 24px; padding-block: 26px 6px; }
+.machine {
+  display: grid; align-items: center; grid-template-columns: 44% 52%; gap: 4%;
+  padding-block: clamp(32px, 4vw, 52px);
+}
+.focusBadge {
+  display: inline-flex; margin-top: 18px; padding: 6px 13px; border-radius: 999px;
+  border: 1px solid rgba(255, 228, 84, 0.32); background: rgba(255, 228, 84, 0.1);
+  color: var(--highlight); font: 600 13px var(--mono); letter-spacing: .04em;
+}
+.machine figure {
+  position: relative; border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(ellipse at center, rgba(145, 83, 237, 0.28), transparent 72%),
+    radial-gradient(rgba(215, 196, 255, 0.18) 1px, transparent 1px) 0 0 / 18px 18px,
+    rgba(22, 17, 39, 0.85);
+  padding: 46px 20px 22px;
+  box-shadow: 0 24px 54px rgba(5, 3, 14, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.blueprintTag {
+  position: absolute; top: 14px; left: 16px;
+  font: 600 11.5px var(--mono); letter-spacing: .12em; color: var(--brand); opacity: .9;
+}
+.machine img { margin: auto; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.4)); }
+.machine figcaption { text-align: center; color: var(--muted-ink); font-size: 13px; margin-top: 12px; }
+
+.systems {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+  padding-bottom: 16px;
+}
+.systems article {
+  padding: 24px; border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(27, 21, 47, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform .2s ease, border-color .2s ease;
+}
+.systems article:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.stepNum {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  background: rgba(196, 166, 255, 0.12); border: 1px solid rgba(196, 166, 255, 0.3);
+  font: 700 13px var(--mono); color: var(--brand); margin-bottom: 14px;
+}
+.systems h2 { font-size: 21px; font-weight: 800; color: #fff; }
+.systems p { margin-top: 12px; font-size: 15px; line-height: 1.85; }
+
+@media (max-width: 860px) {
+  .machine, .systems { grid-template-columns: 1fr; gap: 18px; }
+  .machine { padding-block: 26px 20px; }
+  .machine figure { padding: 40px 14px 16px; }
   .machine figcaption { font-size: 12px; }
-  .systems p { margin-top: 10px; }
 }

@@ -36,11 +36,20 @@ const features = [
   },
 ];
 
+const controls: Array<[string[], string]> = [
+  [["W", "A", "S", "D"], "移动当前选中的机器人"],
+  [["鼠标左键"], "选中己方机器人或瞄准射击"],
+  [["Space"], "在英雄与步兵之间切换"],
+  [["Q"], "切换小陀螺 / 自转模式"],
+  [["R"], "在己方补给区购买弹药"],
+  [["哨兵"], "由预设程序控制，支持自定义逻辑"],
+];
+
 export default function SimulatorPage() {
   return (
     <main className="site-main">
       <div className="site-width site-section">
-        <section className="grid items-center gap-8 lg:grid-cols-2">
+        <section className="grid items-center gap-10 lg:grid-cols-[46%_1fr]">
           <div>
             <p className="site-kicker">RMUL 2026 / Simulator</p>
             <h1 className="site-title">3v3 机甲模拟器</h1>
@@ -50,28 +59,54 @@ export default function SimulatorPage() {
               <a className="site-action secondary" href="#controls">查看操作说明</a>
             </div>
           </div>
-          <Image src="/images/gallery/gallery-08.jpg" alt="比赛中的英雄和步兵机器人" width={1600} height={1067}
-            sizes="(max-width: 1024px) 90vw, 46vw" loading="eager" className="rounded-md" />
+          <div className="site-photo aspect-[1.5]">
+            <Image
+              src="/images/gallery/gallery-08.jpg"
+              alt="比赛中的英雄和步兵机器人"
+              width={1600}
+              height={1067}
+              sizes="(max-width: 1024px) 90vw, 48vw"
+              loading="eager"
+            />
+            <span className="site-photo-tag">RMUL 2026 · 3V3 ARENA</span>
+          </div>
         </section>
-        <section className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4 py-14">
+
+        <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 py-14">
           {features.map(({ icon: Icon, title, desc }) => (
-            <article key={title} className="border-t border-white/20 pt-6">
-              <h2 className="flex gap-3 font-bold text-xl items-center"><Icon color="var(--brand)" size={24} />{title}</h2>
-              <p className="site-copy">{desc}</p>
+            <article
+              key={title}
+              className="rounded-2xl border border-[#d7c4ff]/15 bg-[#1b152f]/70 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c4a6ff]/40"
+            >
+              <div className="mb-5 inline-grid size-11 place-items-center rounded-xl border border-rm-brand/30 bg-rm-brand/10 text-rm-brand">
+                <Icon size={21} />
+              </div>
+              <h2 className="text-lg font-extrabold text-white">{title}</h2>
+              <p className="mt-3 text-sm leading-7 text-rm-gray">{desc}</p>
             </article>
           ))}
         </section>
-        <section id="controls" className="border-t border-white/15 pt-10">
+
+        <section id="controls" className="border-t border-[#d7c4ff]/15 pt-12">
           <p className="site-kicker">Controls</p>
           <h2 className="site-title">操作说明</h2>
-          <dl className="mt-8 grid md:grid-cols-2 gap-x-12">
-            {[
-              ["W A S D", "移动当前选中的机器人"], ["鼠标左键", "选中己方机器人或瞄准射击"],
-              ["空格", "在英雄与步兵之间切换"], ["Q", "切换自转模式"],
-              ["R", "在己方补给区购买弹药"], ["哨兵", "由预设程序控制，支持自定义逻辑"],
-            ].map(([key, value]) => (
-              <div className="flex gap-5 border-t border-white/15 py-4" key={key}>
-                <dt className="w-22 shrink-0 font-mono text-rm-brand">{key}</dt><dd>{value}</dd>
+          <dl className="mt-8 grid gap-4 md:grid-cols-2">
+            {controls.map(([keys, value]) => (
+              <div
+                key={keys.join("-")}
+                className="flex items-center justify-between gap-4 rounded-xl border border-[#d7c4ff]/15 bg-[#1b152f]/60 px-5 py-4"
+              >
+                <dt className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  {keys.map((k) => (
+                    <kbd
+                      key={k}
+                      className="inline-flex min-w-8 items-center justify-center rounded-lg border border-rm-brand/35 bg-[#100c1d] px-2.5 py-1 font-mono text-xs font-bold text-rm-highlight shadow-[inset_0_-2px_0_rgba(196,166,255,0.2)]"
+                    >
+                      {k}
+                    </kbd>
+                  ))}
+                </dt>
+                <dd className="text-right text-sm text-[#e6dff5]">{value}</dd>
               </div>
             ))}
           </dl>

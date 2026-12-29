@@ -21,7 +21,7 @@ export default function LogoutButton() {
       type="button"
       onClick={logout}
       disabled={loading}
-      className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 text-sm font-bold text-rm-gray transition-colors hover:border-rm-brand/40 hover:text-rm-brand disabled:opacity-50"
+      className="inline-flex h-9 items-center justify-center gap-2 rounded-xl border border-[#d7c4ff]/15 bg-[#1b152f]/70 px-3.5 text-sm font-bold text-rm-gray transition-all hover:border-rm-error/45 hover:text-rm-error disabled:opacity-50"
     >
       <LogOut className="h-4 w-4" />
       {loading ? "退出中" : "退出"}

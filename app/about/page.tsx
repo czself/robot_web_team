@@ -35,27 +35,55 @@ export default async function AboutPage({ searchParams }: {
           <p className="site-kicker">About the team</p>
           <h1 className="site-title">走进 YZ CONTROL</h1>
           <p className="site-copy">在豫章师范学院，我们从设计底盘、装配云台做起，一起调试运动控制与视觉识别，再让机器人在赛场上协同作战。</p>
-          <dl>
+          <dl className={styles.timeline}>
             {timeline.map(item => (
-              <div key={item.year}><dt>{item.year}</dt><dd>{item.events.join(" · ")}</dd></div>
+              <div key={item.year}>
+                <dt>{item.year}</dt>
+                <dd>{item.events.join(" · ")}</dd>
+              </div>
             ))}
           </dl>
         </div>
-        <Image src="/images/gallery/gallery-10.jpg" alt="豫章师范学院 YZ Control 赛后合影"
-          width={1600} height={1067} sizes="(max-width: 850px) 90vw, 46vw" loading="eager" />
+        <div className={`site-photo ${styles.heroPhoto}`}>
+          <Image
+            src="/images/gallery/gallery-10.jpg"
+            alt="豫章师范学院 YZ Control 赛后合影"
+            width={1600}
+            height={1067}
+            sizes="(max-width: 850px) 90vw, 46vw"
+            loading="eager"
+          />
+          <span className="site-photo-tag">2026 · 国赛大合影</span>
+        </div>
       </section>
-      <nav aria-label="战队介绍目录" className={`site-width ${styles.directory}`}>
-        <a href="#season">2027 新车</a><a href="#robots">2026 实拍</a><a href="#team">技术方向</a>
-        <a href="#competition">赛季战绩</a><a href="#gallery">战队相册</a>
-      </nav>
+      <div className={styles.dirWrap}>
+        <nav aria-label="战队介绍目录" className={`site-width ${styles.directory}`}>
+          <a href="#season">2027 新车</a>
+          <a href="#robots">2026 实拍</a>
+          <a href="#team">技术方向</a>
+          <a href="#competition">赛季战绩</a>
+          <a href="#gallery">战队相册</a>
+        </nav>
+      </div>
       <NewSeason />
       <Robots detailed key={initial} initial={initial} />
       <Team detailed />
       <section className={`site-width ${styles.steps}`}>
-        <h2>从创意到赛场</h2>
-        <ol>{steps.map(([label, href]) => (
-          <li key={label}><Link href={href} prefetch={false}>{label} <ArrowUpRight size={15} /></Link></li>
-        ))}</ol>
+        <div className={styles.stepsHead}>
+          <p className="site-kicker">Workflow</p>
+          <h2>从创意到赛场</h2>
+        </div>
+        <ol>
+          {steps.map(([label, href], idx) => (
+            <li key={label}>
+              <Link href={href} prefetch={false}>
+                <span>0{idx + 1}</span>
+                <strong>{label}</strong>
+                <ArrowUpRight size={15} />
+              </Link>
+            </li>
+          ))}
+        </ol>
       </section>
       <div className={styles.awards}><Competition /></div>
       <Gallery />
