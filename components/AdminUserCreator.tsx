@@ -143,9 +143,9 @@ export default function AdminUserCreator({
 
   return (
     <section id="accounts" className="space-y-5">
-      <div className="flex flex-col gap-4 rounded-lg border border-white/10 bg-white/[0.03] p-5 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-rm-brand/30 bg-rm-brand/10 text-rm-brand">
+      <div className="flex flex-col gap-4 rounded-2xl border border-[#d7c4ff]/15 bg-[#1b152f]/70 p-5 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-3.5">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-rm-brand/30 bg-rm-brand/10 text-rm-brand">
             <Users className="h-5 w-5" />
           </div>
           <div>
@@ -156,16 +156,16 @@ export default function AdminUserCreator({
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-lg border border-white/10 bg-rm-dark/70 px-4 py-3">
+        <div className="grid grid-cols-3 gap-2.5 text-center">
+          <div className="rounded-xl border border-[#d7c4ff]/15 bg-rm-dark/70 px-4 py-3">
             <div className="font-mono text-xl font-black text-white">{users.length}</div>
             <div className="text-xs text-rm-gray">总账号</div>
           </div>
-          <div className="rounded-lg border border-rm-brand/20 bg-rm-brand/10 px-4 py-3">
+          <div className="rounded-xl border border-rm-brand/25 bg-rm-brand/10 px-4 py-3">
             <div className="font-mono text-xl font-black text-rm-brand">{activeCount}</div>
             <div className="text-xs text-rm-gray">启用</div>
           </div>
-          <div className="rounded-lg border border-rm-error/20 bg-rm-error/10 px-4 py-3">
+          <div className="rounded-xl border border-rm-error/25 bg-rm-error/10 px-4 py-3">
             <div className="font-mono text-xl font-black text-rm-error">{disabledCount}</div>
             <div className="text-xs text-rm-gray">停用</div>
           </div>
@@ -173,9 +173,9 @@ export default function AdminUserCreator({
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[420px_1fr]">
-      <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
+      <div className="rounded-2xl border border-[#d7c4ff]/15 bg-[#1b152f]/70 p-6">
         <div className="mb-5 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-rm-highlight/30 bg-rm-highlight/10 text-rm-highlight">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-rm-highlight/30 bg-rm-highlight/10 text-rm-highlight">
             <UserPlus className="h-5 w-5" />
           </div>
           <div>
@@ -245,15 +245,15 @@ export default function AdminUserCreator({
             !form.name.trim() ||
             Boolean(validatePassword(form.password))
           }
-          className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-rm-highlight px-4 text-sm font-bold text-rm-dark transition-colors hover:bg-yellow-200 disabled:opacity-40"
+          className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-rm-highlight px-4 text-sm font-extrabold text-[#100c1d] transition-colors hover:bg-yellow-200 disabled:opacity-40"
         >
           {loading ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
           创建账号
         </button>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-white/10 bg-white/[0.03]">
-        <div className="border-b border-white/10 p-4">
+      <div className="overflow-hidden rounded-2xl border border-[#d7c4ff]/15 bg-[#1b152f]/70">
+        <div className="border-b border-[#d7c4ff]/15 p-5">
           <div className="mb-3 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
             <div>
               <div className="text-sm font-bold text-white">

@@ -58,9 +58,9 @@ export default function AdminResourceCreator() {
   };
 
   return (
-    <section className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
+    <section className="rounded-2xl border border-[#d7c4ff]/15 bg-[#1b152f]/70 p-6">
       <div className="mb-5 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-rm-brand/30 bg-rm-brand/10 text-rm-brand">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-rm-brand/30 bg-rm-brand/10 text-rm-brand">
           <FilePlus className="h-5 w-5" />
         </div>
         <div>
@@ -124,7 +124,7 @@ export default function AdminResourceCreator() {
         type="button"
         onClick={submit}
         disabled={loading}
-        className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-rm-brand/40 bg-rm-brand/10 px-4 text-sm font-bold text-rm-brand transition-colors hover:bg-rm-brand/15 disabled:opacity-40"
+        className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-rm-highlight px-5 text-sm font-extrabold text-[#100c1d] transition-colors hover:bg-yellow-200 disabled:opacity-40"
       >
         {loading ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
         添加资料

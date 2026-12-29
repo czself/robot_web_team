@@ -68,8 +68,8 @@ export default function AdminResourceManager({
   };
 
   return (
-    <section className="rounded-lg border border-white/10 bg-white/[0.03]">
-      <div className="border-b border-white/10 px-5 py-4">
+    <section className="overflow-hidden rounded-2xl border border-[#d7c4ff]/15 bg-[#1b152f]/70">
+      <div className="border-b border-[#d7c4ff]/15 px-6 py-4">
         <h3 className="font-black text-white">资料索引管理</h3>
         <p className="mt-1 text-xs text-rm-gray">
           所有资料均可编辑和删除。
@@ -77,12 +77,12 @@ export default function AdminResourceManager({
       </div>
 
       {error && (
-        <div className="mx-5 mt-4 rounded-lg border border-rm-error/30 bg-rm-error/10 px-3 py-2 text-sm text-rm-error">
+        <div className="mx-6 mt-4 rounded-xl border border-rm-error/30 bg-rm-error/10 px-3 py-2 text-sm text-rm-error">
           {error}
         </div>
       )}
 
-      <div className="divide-y divide-white/5">
+      <div className="divide-y divide-[#d7c4ff]/10">
         {resources.map((resource) => {
           return (
             <div

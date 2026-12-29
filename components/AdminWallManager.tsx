@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Check, RefreshCw, Trash2 } from "lucide-react";
 import type { WallMessageWithReplies } from "@/lib/wall";
 
@@ -21,6 +21,8 @@ function flattenMessages(messages: WallMessageWithReplies[]) {
   ]);
 }
 
+type StatusFilter = "all" | "pending" | "approved";
+
 export default function AdminWallManager({
   initialMessages,
   canDelete = true,
@@ -29,8 +31,19 @@ export default function AdminWallManager({
   canDelete?: boolean;
 }) {
   const [messages, setMessages] = useState(flattenMessages(initialMessages));
+  const [filter, setFilter] = useState<StatusFilter>("all");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const pendingCount = useMemo(
+    () => messages.filter((m) => (m.status ?? "approved") === "pending").length,
+    [messages]
+  );
+
+  const visibleMessages = useMemo(() => {
+    if (filter === "all") return messages;
+    return messages.filter((m) => (m.status ?? "approved") === filter);
+  }, [messages, filter]);
 
   const deleteMessage = async (id: string) => {
     if (!canDelete) return;
@@ -76,27 +89,59 @@ export default function AdminWallManager({
   };
 
   return (
-    <section className="rounded-lg border border-white/10 bg-white/[0.03]">
-      <div className="border-b border-white/10 px-5 py-4">
-        <h2 className="text-2xl font-black text-white">留言管理</h2>
-        <p className="mt-2 text-sm text-rm-gray">
-          队员可审核待显示内容，并删除不合适的留言。
-        </p>
+    <section className="overflow-hidden rounded-2xl border border-[#d7c4ff]/15 bg-[#1b152f]/70">
+      <div className="flex flex-col gap-4 border-b border-[#d7c4ff]/15 px-6 py-5 md:flex-row md:items-center md:justify-between">
+        <div>
+          <div className="flex items-center gap-3">
+            <h2 className="text-2xl font-black text-white">留言管理</h2>
+            {pendingCount > 0 && (
+              <span className="rounded-full border border-rm-highlight/40 bg-rm-highlight/15 px-2.5 py-0.5 font-mono text-xs font-bold text-rm-highlight">
+                {pendingCount} 条待审核
+              </span>
+            )}
+          </div>
+          <p className="mt-1.5 text-sm text-rm-gray">
+            管理员可审核待显示内容，并删除不合适的留言或回复。
+          </p>
+        </div>
+
+        <div className="inline-flex gap-1.5 rounded-xl border border-[#d7c4ff]/15 bg-rm-dark/70 p-1">
+          {(
+            [
+              ["all", `全部 ${messages.length}`],
+              ["pending", `待审核 ${pendingCount}`],
+              ["approved", `已显示 ${messages.length - pendingCount}`],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setFilter(key)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
+                filter === key
+                  ? "bg-rm-highlight text-[#100c1d]"
+                  : "text-rm-gray hover:text-white"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {error && (
-        <div className="mx-5 mt-4 rounded-lg border border-rm-error/30 bg-rm-error/10 px-3 py-2 text-sm text-rm-error">
+        <div className="mx-6 mt-4 rounded-xl border border-rm-error/30 bg-rm-error/10 px-4 py-2.5 text-sm text-rm-error">
           {error}
         </div>
       )}
 
-      <div className="divide-y divide-white/5">
-        {messages.map((message) => (
+      <div className="divide-y divide-[#d7c4ff]/10">
+        {visibleMessages.map((message) => (
           <article
             key={message.id}
-            className="grid gap-3 px-5 py-4 text-sm md:grid-cols-[1fr_150px_80px_170px]"
+            className="grid gap-3 px-6 py-4 text-sm transition-colors hover:bg-white/[0.02] md:grid-cols-[1fr_150px_80px_180px] md:items-center"
           >
-            <div className={message.depth ? "border-l border-white/10 pl-4" : ""}>
+            <div className={message.depth ? "border-l-2 border-rm-brand/40 pl-4" : ""}>
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <span className="font-bold text-white">{message.nickname}</span>
                 {message.depth ? (
@@ -104,12 +149,12 @@ export default function AdminWallManager({
                     回复
                   </span>
                 ) : (
-                  <span className="rounded-full border border-rm-error/30 bg-rm-error/10 px-2 py-0.5 text-[10px] font-bold text-rm-error">
+                  <span className="rounded-full border border-[#d7c4ff]/20 bg-white/[0.05] px-2 py-0.5 text-[10px] font-bold text-[#dfd5f2]">
                     主留言
                   </span>
                 )}
                 {(message.status ?? "approved") === "pending" ? (
-                  <span className="rounded-full border border-yellow-400/30 bg-yellow-400/10 px-2 py-0.5 text-[10px] font-bold text-yellow-300">
+                  <span className="rounded-full border border-rm-highlight/35 bg-rm-highlight/15 px-2 py-0.5 text-[10px] font-bold text-rm-highlight">
                     待审核
                   </span>
                 ) : (
@@ -118,7 +163,7 @@ export default function AdminWallManager({
                   </span>
                 )}
               </div>
-              <p className="whitespace-pre-wrap break-words leading-7 text-rm-gray">
+              <p className="whitespace-pre-wrap break-words leading-7 text-[#ddd6ec]">
                 {message.content}
               </p>
             </div>
@@ -133,12 +178,12 @@ export default function AdminWallManager({
                     type="button"
                     onClick={() => void approveMessage(message.id)}
                     disabled={busyId === message.id}
-                    className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 text-sm font-bold text-emerald-300 transition-colors hover:bg-emerald-400/15 disabled:opacity-40"
+                    className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-400/12 px-3 text-xs font-bold text-emerald-300 transition-colors hover:bg-emerald-400/20 disabled:opacity-40"
                   >
                     {busyId === message.id ? (
-                      <RefreshCw className="h-4 w-4 animate-spin" />
+                      <RefreshCw className="h-3.5 w-3.5 animate-spin" />
                     ) : (
-                      <Check className="h-4 w-4" />
+                      <Check className="h-3.5 w-3.5" />
                     )}
                     通过
                   </button>
@@ -147,27 +192,27 @@ export default function AdminWallManager({
                   type="button"
                   onClick={() => void deleteMessage(message.id)}
                   disabled={busyId === message.id}
-                  className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-rm-error/30 bg-rm-error/10 px-3 text-sm font-bold text-rm-error transition-colors hover:bg-rm-error/15 disabled:opacity-40"
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl border border-rm-error/30 bg-rm-error/10 px-3 text-xs font-bold text-rm-error transition-colors hover:bg-rm-error/20 disabled:opacity-40"
                 >
                   {busyId === message.id ? (
-                    <RefreshCw className="h-4 w-4 animate-spin" />
+                    <RefreshCw className="h-3.5 w-3.5 animate-spin" />
                   ) : (
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-3.5 w-3.5" />
                   )}
                   删除
                 </button>
               </div>
             ) : (
-              <div className="inline-flex h-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] px-3 text-sm text-rm-gray">
+              <div className="inline-flex h-9 items-center justify-center rounded-xl border border-[#d7c4ff]/15 bg-white/[0.03] px-3 text-xs text-rm-gray">
                 只读
               </div>
             )}
           </article>
         ))}
 
-        {!messages.length && (
-          <div className="px-5 py-16 text-center text-sm text-rm-gray">
-            暂无留言
+        {!visibleMessages.length && (
+          <div className="px-6 py-16 text-center text-sm text-rm-gray">
+            {filter === "pending" ? "当前没有待审核留言" : "暂无留言"}
           </div>
         )}
       </div>
